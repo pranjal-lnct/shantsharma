@@ -11,32 +11,42 @@
 <meta name="theme-color" content="#0e1a13">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/shantsharma/*"},"eagerness":"moderate"}]}</script>
 </head>
-<body>
+<body class="home">
 <div class="tabs"><div class="wrap"><a class="brand" href="./">Shant Kumar Sharma</a><nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="photos.html">Photo gallery</a><a href="work.html">His work</a></nav></div></div>
-<header>
-  <div class="heroimg"><img src="images/shant-on-horseback.jpg" alt="Shant Kumar Sharma riding a brown and white horse past trees" style="object-position:62% 30%" fetchpriority="high"></div>
-  <div class="wrap name">
-    <h1 class="giant">Shant Kumar Sharma</h1>
-    <div class="rank"><p>Retired Divisional Forest Officer<br>Madhya Pradesh Forest Department</p><p>A life in the forests of central India</p></div>
-  </div>
-</header>
 <main>
-  <section class="story" id="story"><div class="wrap"><p>He trained in Dehradun, joined the forest department in <b>1983</b>, and in <b>2009</b> became a Divisional Forest Officer. In between lay <b>twenty-six years</b> of nurseries, plantations and forests to protect.</p></div></section>
-  <section class="career" id="career"><div class="wrap"><h2>His journey</h2><ol><li><div class="year giant">1977</div><div><h3>Collegiate Education</h3><p>Education Department, Madhya Pradesh, until 1979</p></div></li><li><div class="year giant">1979</div><div><h3>Manager</h3><p>BSN Services Pvt Ltd, Bhopal</p></div></li><li><div class="year giant">1981</div><div><h3>Forestry training</h3><p>Certificate of Forestry, State Forest Service College, Dehradun, completed 1983</p></div></li><li><div class="year giant">1983</div><div><h3>Forest Officer</h3><p>Forest Department, Madhya Pradesh</p></div></li><li><div class="year giant">2009</div><div><h3>Divisional Forest Officer</h3><p>Forest Department, Madhya Pradesh</p></div></li></ol><p class="after">He is now retired.</p></div></section>
-  <figure class="moment"><img src="images/shant-wildlife-week.jpg" width="2048" height="1238" alt="Officials in white shirts on a decorated stage looking at a blue folder, with a Hindi Wildlife Week banner behind them" loading="lazy"><figcaption class="wrap">On stage at Wildlife Week, held by the Madhya Pradesh Forest Department</figcaption></figure>
-  <section class="ground"><canvas id="map" aria-hidden="true"></canvas><div class="wrap">
+<section class="show" aria-roledescription="carousel" aria-label="Highlights">
+<div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 4"><img src="images/shant-on-horseback.webp" alt="Shant Kumar Sharma riding a brown and white horse past trees" style="object-position:62% 30%" fetchpriority="high"><div class="wrap"><h1 class="giant">Shant Kumar Sharma</h1><p>Retired Divisional Forest Officer, Madhya Pradesh Forest Department</p><a class="btn" href="#about">Know Shant</a></div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4" inert><img src="images/shant-wildlife-week.webp" alt="Officials in white shirts on a decorated stage looking at a blue folder, with a Hindi Wildlife Week banner behind them" style="object-position:50% 20%" loading="lazy"><div class="wrap"><h2 class="giant">A career in public service</h2><p>Wildlife Week, held by the Madhya Pradesh Forest Department</p><a class="btn" href="#journey">See his journey</a></div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" inert><img src="images/band-tiger.webp" alt="Tiger lying in dry grass beneath the trees" style="object-position:60% 35%" loading="lazy"><div class="wrap"><h2 class="giant">The wild, up close</h2><p>Tigers, lions, vultures and cranes in the photo gallery</p><a class="btn" href="photos.html">Open the gallery</a></div></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" inert><img src="images/head-storks.webp" alt="Woolly-necked storks feeding on green grass" style="object-position:8% 85%" loading="lazy"><div class="wrap"><h2 class="giant">Behind the pictures</h2><p>Four short stories about the wildlife in the photographs</p><a class="btn" href="photos.html#behind">Read the stories</a></div></div>
+<div class="ctl"><div class="wrap"><button id="sPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button id="sNext" aria-label="Next slide"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button><button id="sPlay">Pause</button><span id="sPos">1 of 4</span></div></div>
+</section>
+<section class="about" id="about"><div class="wrap"><div class="headrow"><h2 class="giant">Know Shant</h2><p>He trained in Dehradun, joined the forest department in 1983, and in 2009 became a Divisional Forest Officer. In between lay twenty-six years of nurseries, plantations and forests to protect.</p></div>
+<div class="tiles">
+  <a class="tile t1" href="#journey"><img src="images/shant-on-horseback.webp" alt="Shant riding a brown and white horse" loading="lazy" style="object-position:64% 50%"><span><b>His journey</b>From 1977 to Divisional Forest Officer</span></a>
+  <a class="tile t2" href="work.html"><span><b class="giant">He raised seedlings. He planted. He stood guard.</b>See his work</span></a>
+  <a class="tile t3" href="photos.html"><img src="images/thumbs/shant-wildlife-week.webp" alt="Officials on stage at Wildlife Week" loading="lazy"><span><b>Photo gallery</b>Wildlife Week, tigers, birds and more</span></a>
+  <a class="tile t4" href="work.html#stories-section"><span><b class="giant">With tribal communities</b>Stories from the field, coming here soon</span></a>
+</div></div></section>
+<section class="nums"><div class="wrap"><dl><div><dt>years from forest officer to Divisional Forest Officer</dt><dd class="giant">26</dd></div><div><dt>places named in his record of postings</dt><dd class="giant">8</dd></div><div><dt>present-day states: Madhya Pradesh and Chhattisgarh</dt><dd class="giant">2</dd></div></dl></div></section>
+<section class="jour" id="journey"><div class="wrap"><div class="headrow"><h2 class="giant">His journey</h2><p>The milestones, year by year.</p></div><ol class="line"><li><div class="giant y">1977</div><h3>Collegiate Education</h3><p>Education Department, Madhya Pradesh, until 1979</p></li><li><div class="giant y">1979</div><h3>Manager</h3><p>BSN Services Pvt Ltd, Bhopal</p></li><li><div class="giant y">1981</div><h3>Forestry training</h3><p>Certificate of Forestry, State Forest Service College, Dehradun, completed 1983</p></li><li><div class="giant y">1983</div><h3>Forest Officer</h3><p>Forest Department, Madhya Pradesh</p></li><li><div class="giant y">2009</div><h3>Divisional Forest Officer</h3><p>Forest Department, Madhya Pradesh</p></li><li><div class="giant y">Today</div><h3>Retired</h3><p>After a career in the forests of central India</p></li></ol></div></section>
+<section class="ground" id="places"><canvas id="map" aria-hidden="true"></canvas><div class="wrap">
     <h2>The ground he covered</h2><p class="lead">Postings across Madhya Pradesh and present-day Chhattisgarh.</p>
     <ul class="places giant"><li>Shahdol</li><li>Narsinghpur</li><li>Chhindwara</li><li>Mandla</li><li>Bhind</li><li>Bilaspur</li><li>Katghora</li><li>Korba</li></ul></div></section>
-  <div class="doors">
-    <a href="photos.html"><img src="images/head-lion.jpg" srcset="images/thumbs/lion-portrait.jpg 900w, images/head-lion.jpg 2048w" sizes="(max-width:44rem) 100vw, 75vw" loading="lazy" alt="" style="object-position:50% 30%"><span><b class="giant">Photo gallery</b><small>Tigers, lions, vultures and more from the wild</small></span></a>
-    <a href="work.html"><img src="images/band-tiger.jpg" srcset="images/thumbs/tiger-resting.jpg 900w, images/band-tiger.jpg 2048w" sizes="(max-width:44rem) 100vw, 75vw" loading="lazy" alt="" style="object-position:66% 45%"><span><b class="giant">His work</b><small>What he did for the forest, and the stories behind it</small></span></a>
-  </div>
-  <section class="end" id="contact"><img src="images/band-lionesses.jpg" alt="Three lionesses walking along the forest edge" loading="lazy">
-    <div class="wrap"><h2 class="giant">Say hello to Shant</h2><div class="contact" id="links"></div></div></section>
+<section class="feat"><div class="wrap"><div class="headrow"><h2 class="giant">Stories from the wild</h2><p>Four short reads on the wildlife in the photographs.</p></div><div class="rail" tabindex="0" role="region" aria-label="Nature stories"><a class="card" href="photos.html#vultures"><img src="images/thumbs/vulture-wings-spread.webp" alt="" loading="lazy"><h3>The birds that nearly vanished</h3><p>How a cattle painkiller emptied India’s skies of vultures.</p></a><a class="card" href="photos.html#sarus"><img src="images/thumbs/sarus-crane-calling.webp" alt="" loading="lazy"><h3>The tallest bird that flies</h3><p>A crane as tall as a man, at home beside farmers.</p></a><a class="card" href="photos.html#sundew"><img src="images/thumbs/sundew-close-up.webp" alt="" loading="lazy"><h3>The plant that hunts</h3><p>Those bright drops are not dew. They are glue.</p></a><a class="card" href="photos.html#flame-lily"><img src="images/thumbs/flame-lily.webp" alt="" loading="lazy"><h3>Beautiful, and dangerous</h3><p>A flower that climbs, changes colour and carries poison.</p></a></div></div></section>
 </main>
-
-<footer><div class="wrap">This is a personal page, not an official website of any forest department.</div></footer>
+<section class="connect" id="contact"><div class="wrap"><div><h2 class="giant">Connect with Shant</h2><p>Worked with him, or have a memory or photograph to share? Get in touch.</p></div><div class="contact" id="links"></div></div></section>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><h2>Know Shant</h2><a href="./#about">About him</a><a href="./#journey">His journey</a><a href="./#places">Where he served</a></div>
+    <div><h2>His work</h2><a href="work.html#work">The work of a forester</a><a href="work.html#stories-section">Stories from the field</a></div>
+    <div><h2>Photo gallery</h2><a href="photos.html">All photos</a><a href="photos.html#behind">Behind the pictures</a></div>
+    <div><h2>Nature stories</h2><a href="photos.html#vultures">Vultures</a><a href="photos.html#sarus">Sarus crane</a><a href="photos.html#sundew">Sundew</a><a href="photos.html#flame-lily">Flame lily</a></div>
+  </div>
+  <p>This is a personal page, not an official website of any forest department.</p>
+</div></footer>
 <script src="content.js"></script>
 <script src="site.js"></script>
 </body>

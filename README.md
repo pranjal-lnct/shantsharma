@@ -11,6 +11,6 @@ A small site for GitHub Pages. No build step.
 | `style.css`, `site.js` | Design and behaviour shared by every page |
 
 - **Stories:** add entries to `stories` in `content.js`. They appear on the His work page.
-- **Photos:** put the full picture in `images/`, a small copy with the same name in `images/thumbs/`, and add a line in `content.js`.
+- **Photos:** pictures are WebP files. Put the full picture in `images/`, a small copy with the same name in `images/thumbs/`, and add a line in `content.js`.
 
 The typeface is Anek Latin, used under the licence in `fonts/LICENSE.txt`.

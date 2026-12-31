@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos | Shant Kumar Sharma</title>
+<meta name="description" content="A gallery of tigers, lions, birds, vultures, plants and butterflies.">
+<meta property="og:title" content="Photos | Shant Kumar Sharma">
+<meta property="og:description" content="A gallery of tigers, lions, birds, vultures, plants and butterflies.">
+<meta property="og:image" content="https://pranjal-lnct.github.io/shantsharma/images/head-lion.jpg">
+<meta name="theme-color" content="#0e1a13">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="tabs"><div class="wrap"><a class="brand" href="./">Shant Kumar Sharma</a><nav aria-label="Main"><a href="./">Home</a><a href="work.html">His work</a><a href="stories.html">Stories</a><a href="photos.html" aria-current="page">Photos</a><a href="#contact">Contact</a></nav></div></div>
+<div class="open"><img src="images/head-lion.jpg" alt="Close view of a young lion looking up" style="object-position:50% 30%" fetchpriority="high"><div class="wrap"><h1 class="giant">Photos</h1><p>Tigers, lions, vultures and the small things most people walk past.</p></div></div>
+<main><section id="gallery"><div class="wrap"><div class="filters" id="filters" role="group" aria-label="Choose a group of photos"></div><div id="photos"></div></div></section></main>
+<section class="story" id="contact"><div class="wrap"><h2>Say hello to Shant</h2><div class="contact" id="links"></div></div></section>
+<footer><div class="wrap">This is a personal page, not an official website of any forest department.</div></footer>
+<dialog id="viewer" aria-label="Photo viewer">
+  <img id="big" src="data:," alt="">
+  <div class="bar"><p id="cap" aria-live="polite"></p><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div>
+</dialog>
+<script src="content.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

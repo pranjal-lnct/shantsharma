@@ -1,0 +1,53 @@
+/* ---------- EDIT HERE: photos, community stories and contact links ---------- */
+const PAGE = {
+  // Work with tribal communities. This chapter stays hidden until stories has at least one entry:
+  // { title: "", text: "", place: "", years: "", photo: "images/name.jpg", alt: "" }  (photo is optional)
+  communities: { heading: "With tribal communities", intro: "", stories: [] },
+  // Full pictures go in images/, small copies with the same name in images/thumbs/
+  photos: [
+    { group: "Tigers and lions", perRow: 2, items: [
+      { file: "tiger-resting.jpg", w: 1600, h: 965, caption: "Tiger resting beside its meal", alt: "Tiger lying in dry grass under trees with meat between its front paws" },
+      { file: "tiger-feeding.jpg", w: 1600, h: 1200, caption: "Tiger feeding", alt: "Tiger lying in the shade and eating, looking towards the camera" },
+      { file: "lion-portrait.jpg", w: 1600, h: 1200, caption: "Young lion resting in the undergrowth", alt: "Close view of a young lion's face looking up, surrounded by green plants" },
+      { file: "lions-pair.jpg", w: 1600, h: 1200, caption: "Two young lions, one behind the other", alt: "Two young lions facing the camera, partly hidden by leaves" },
+      { file: "lionesses.jpg", w: 1600, h: 1200, caption: "Three lionesses at the forest edge", alt: "Three lionesses walking through dry golden grass beside trees" },
+      { file: "lion-walking.jpg", w: 1600, h: 1200, caption: "Young lion on the move", alt: "Young lion striding through dry grass in front of dark trees" }
+    ] },
+    { group: "Birds", perRow: 3, items: [
+      { file: "sarus-crane-calling.jpg", w: 1600, h: 1200, caption: "Sarus crane, bill open", alt: "Grey crane with a red head standing in tall grass with its bill open" },
+      { file: "sarus-crane.jpg", w: 1600, h: 1200, caption: "Sarus crane in tall grass", alt: "Grey crane with a red head standing in tall green grass" },
+      { file: "indian-robin.jpg", w: 1600, h: 1200, caption: "Indian robin in evening light", alt: "Small brown bird with a raised tail perched on a rock in orange light" },
+      { file: "woolly-necked-storks.jpg", w: 1600, h: 1200, caption: "Woolly-necked storks", alt: "Three dark storks with white necks standing on green grass" },
+      { file: "woolly-necked-storks-feeding.jpg", w: 1600, h: 1200, caption: "Woolly-necked storks feeding", alt: "Three dark storks with white necks, two with their heads lowered" },
+      { file: "barn-owl-chicks.jpg", w: 1600, h: 1200, caption: "Barn owl chicks", alt: "Three downy white owl chicks huddled together in a basket" }
+    ] },
+    { group: "Vultures", perRow: 4, items: [
+      { file: "vulture-wings-spread.jpg", w: 960, h: 720, caption: "Vulture with wings spread", alt: "Vulture standing on dry grass with both wings held open" },
+      { file: "vultures-facing.jpg", w: 960, h: 736, caption: "Vultures facing each other", alt: "Vultures standing apart on dry ground, facing each other" },
+      { file: "vulture-on-ridge.jpg", w: 960, h: 720, caption: "Vulture on a ridge", alt: "Single vulture standing upright on a grassy ridge against a pale sky" },
+      { file: "vultures-in-tree.jpg", w: 1600, h: 1200, caption: "Pair of vultures in a bare tree", alt: "Two vultures perched side by side on a leafless tree" },
+      { file: "three-vultures.jpg", w: 960, h: 710, caption: "Three vultures on open grassland", alt: "Three vultures spaced along a dry grassy ridge, one preening" },
+      { file: "vulture-sunning.jpg", w: 960, h: 720, caption: "Vulture opening its wings on a slope", alt: "Vulture with open wings on a dry slope, another at the edge of the picture" },
+      { file: "vultures-below-hill.jpg", w: 960, h: 720, caption: "Vultures resting below a hill", alt: "Four vultures resting on dry ground below a scrubby hill" }
+    ] },
+    { group: "Deer, mongoose and crocodile", perRow: 3, items: [
+      { file: "spotted-deer.jpg", w: 1600, h: 1200, caption: "Spotted deer with fawn", alt: "Spotted deer standing over its fawn among leafy branches" },
+      { file: "mongoose.jpg", w: 1600, h: 1200, caption: "Mongoose among fallen leaves", alt: "Mongoose lying on a roof covered with dry leaves" },
+      { file: "mugger-crocodile.jpg", w: 1600, h: 874, caption: "Mugger crocodile", alt: "Crocodile on dry ground with its jaws wide open" }
+    ] },
+    { group: "Sundews, plants that catch insects", perRow: 4, items: [
+      { file: "sundew-cluster.jpg", w: 1600, h: 1200, caption: "Sundews growing in a cluster", alt: "Several small red and green sundew rosettes on sandy soil, set on a large leaf" },
+      { file: "sundew-close-up.jpg", w: 1530, h: 1194, caption: "Sundew with sticky droplets", alt: "Sundew rosette with red hairs, each tipped with a clear droplet" },
+      { file: "sundew-red.jpg", w: 1024, h: 768, caption: "Bright red sundew", alt: "Bright red sundew rosette on sandy ground" },
+      { file: "sundew-flower-stem.jpg", w: 1600, h: 1200, caption: "Sundew with a curled flower stem", alt: "Sundew on a block of soil with a tall curled stem carrying red buds" }
+    ] },
+    { group: "Butterflies, flowers and caves", perRow: 4, items: [
+      { file: "eggfly-butterfly.jpg", w: 960, h: 720, caption: "Eggfly butterfly", alt: "Black butterfly with blue and white patches, wings spread" },
+      { file: "eggfly-butterfly-stem.jpg", w: 720, h: 960, caption: "Eggfly butterfly on a flowering stem", alt: "Black butterfly with blue and white patches on a thin green stem" },
+      { file: "flame-lily.jpg", w: 1600, h: 1200, caption: "Flame lily", alt: "Red and yellow flame lily flowers with a hill behind" },
+      { file: "cave.jpg", w: 720, h: 960, caption: "Rock formations inside a cave", alt: "Folded brown and cream rock formations on a cave wall" }
+    ] }
+  ],
+  email: "",        // a public address only
+  links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/shant-kumar-sharma-a0b09144/" }]
+};

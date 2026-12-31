@@ -259,3 +259,45 @@ section[id]{scroll-margin-top:5rem}
   .lang{margin:0 .5rem 0 .2rem}.lang summary{padding:0 .6rem;font-size:1rem}.lang .full{display:none}.lang .short{display:inline}
   :lang(hi) .slide h1,:lang(hi) .slide h2{font-size:min(15.5vw,6rem,12svh)}
 }
+
+/* ---------- Water for Amarwara ---------- */
+.whead{background:#123442;padding-block:clamp(4rem,10vw,9rem)}
+.whead h2{font-size:clamp(3.6rem,12vw,12rem);line-height:.88;font-weight:750;text-wrap:balance}
+.whead p{font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.45;max-width:36em;margin-top:1.5rem}.whead .small{font-size:1.2rem;color:#a9d3e0;margin-top:1rem}
+.wstory{padding-block:clamp(3.5rem,8vw,7.5rem);scroll-margin-top:4rem}
+.w1{background:var(--sheet);color:var(--night)}.w2{background:var(--flame);color:#fff6e9}.w3{background:var(--moss)}.w4{background:var(--sheet);color:var(--night)}
+.wstory .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem clamp(2rem,5vw,5rem);align-items:start}
+.w2 .pin,.w4 .pin{order:2}.w2 .wrap,.w4 .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.pin{position:sticky;top:5rem}
+.tell h3{font-size:clamp(2.6rem,5.2vw,5.2rem);line-height:.94;font-weight:750;text-wrap:balance}
+.tell p{margin-top:1.2rem;max-width:56ch}.tell .where{font-weight:650;margin-top:.9rem}
+.scene{border-radius:1.2rem;overflow:clip;background:var(--night);color:var(--sheet)}
+.scene svg{display:block;width:100%;height:auto}
+.play{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;padding:1.1rem 1.3rem 1.3rem;min-height:6.4rem}
+.play p{margin:0;flex:1 1 14rem;line-height:1.4}
+.play button{font:inherit;font-weight:650;color:var(--night);background:var(--marigold);border:0;border-radius:2rem;padding:.6rem 1.4rem;min-height:2.9rem;cursor:pointer;text-align:left}
+.play button:hover{background:var(--sheet)}.play button:active{translate:0 2px}
+.stack{flex-direction:column;align-items:stretch;gap:.6rem}.stack p{flex:none;min-height:2.8em;margin-top:.3rem}
+.stack button[aria-pressed=true]{background:#47763a;color:#fff}
+.play label{font-weight:650}.play input{display:block;width:100%;height:2.75rem;margin:0;accent-color:var(--marigold);cursor:pointer}
+.play b{color:var(--marigold)}
+.drops line{stroke:#bfe4f0;stroke-width:2.5;stroke-linecap:round;opacity:.75;animation:fall .75s linear infinite}
+@keyframes fall{from{translate:24px -90px}to{translate:-46px 210px}}
+.run{fill:none;stroke:#7fd0e6;stroke-width:9;stroke-linecap:round;stroke-dasharray:26 16;animation:flow .8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-42}}
+.basin,.fill,.soak,.run.down{transition:opacity .6s,translate 1.8s cubic-bezier(.3,.6,.3,1)}
+.basin,.soak{opacity:0}.fill{translate:0 95px}.soak path{stroke:#7fd0e6;stroke-width:6;stroke-linecap:round;stroke-dasharray:3 12;animation:flow 1.6s linear infinite}
+.on .basin,.on .soak{opacity:1}.on .fill{translate:0 0}.on .run.down{opacity:0}
+.handle{transform-box:view-box;transform-origin:262px 146px}
+.jet{fill:none;stroke-width:13;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:130;transition:stroke-dashoffset .5s .3s,stroke .3s}
+.splash path{fill:none;stroke-width:5;stroke-linecap:round}.splash,.pool{opacity:0;transition:opacity .4s .7s}
+.silt .jet,.clear .jet{stroke-dashoffset:0}.silt .jet,.silt .splash path{stroke:#7a4a24}.silt .pool{fill:#8a5a30}.clear .jet,.clear .splash path{stroke:#2f9cc0}.clear .pool{fill:#4fb0ce}
+.silt .splash,.clear .splash,.silt .pool,.clear .pool{opacity:1}
+.mk,.found{opacity:0;transition:opacity .5s}.mk.on,.on .found{opacity:1}
+.scene text{font:650 25px "Anek Latin","Anek Devanagari",sans-serif;text-anchor:middle;fill:#2b2118}.scene text.inv{fill:#fff}
+.sky{fill:#3b5f70;transition:fill .6s}.hill{fill:#3f6b3c;transition:fill .6s}.sun{fill:#f8dc9a;opacity:0;transition:opacity .6s,fill .6s}.lvl{translate:0 var(--lvl,65%);transform-box:fill-box;transition:translate .5s}
+.dry .sky{fill:#9fcbd8}.dry .sun{opacity:1}.dry .drops{opacity:0}.hot .sky{fill:#f3d9a4}.hot .sun{fill:#e8752a}.hot .hill{fill:#a98b45}
+:lang(hi) .whead h2{font-size:clamp(3rem,9vw,9rem)}:lang(hi) .tell h3{font-size:clamp(2.2rem,4.2vw,4.2rem)}
+@media(max-width:56rem){.wstory .wrap,.w2 .wrap,.w4 .wrap{grid-template-columns:minmax(0,1fr)}.w2 .pin,.w4 .pin{order:0}.pin{position:static}.tell{order:-1}}
+@media(max-height:46rem) and (min-width:56.01rem){.pin{position:static}}
+@media(prefers-reduced-motion:reduce){.drops line,.run,.soak path{animation:none}.scene *{transition:none!important}}

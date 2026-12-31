@@ -7,6 +7,7 @@ A small site for GitHub Pages. No build step.
 | `index.html` | Home: about him and his journey |
 | `photos.html` | Photo gallery, and the stories behind some pictures |
 | `work.html` | His work and stories from the field |
+| `water.js` | The interactive drawings in Water for Amarwara, on the work page |
 | `content.js` | Photo list, work stories and contact links |
 | `style.css`, `site.js` | Design and behaviour shared by every page |
 

@@ -35,7 +35,34 @@ const PAGE = {
     { title: "Forest management and protection", text: "Managing and protecting government-owned forest." },
     { title: "Non-wood forest produce", text: "Managing it and harvesting it without destroying the source." }
   ],         // [{ title: "Project", text: "What was done and what changed.", link: "" }]
-  photos: [],       // [{ src: "images/one.jpg", caption: "Where and what" }]
+  // Full pictures go in images/, small copies with the same name in images/thumbs/
+  photos: [
+    { group: "Lions", perRow: 2, items: [
+      { file: "lion-portrait.jpg", w: 1600, h: 1200, caption: "Young lion resting in the undergrowth", alt: "Close view of a young lion's face looking up, surrounded by green plants" },
+      { file: "lions-pair.jpg", w: 1600, h: 1200, caption: "Two young lions, one behind the other", alt: "Two young lions facing the camera, partly hidden by leaves" },
+      { file: "lionesses.jpg", w: 1600, h: 1200, caption: "Three lionesses at the forest edge", alt: "Three lionesses walking through dry golden grass beside trees" },
+      { file: "lion-walking.jpg", w: 1600, h: 1200, caption: "Young lion on the move", alt: "Young lion striding through dry grass in front of dark trees" }
+    ] },
+    { group: "Birds", perRow: 3, items: [
+      { file: "sarus-crane-calling.jpg", w: 1600, h: 1200, caption: "Sarus crane, bill open", alt: "Grey crane with a red head standing in tall grass with its bill open" },
+      { file: "sarus-crane.jpg", w: 1600, h: 1200, caption: "Sarus crane in tall grass", alt: "Grey crane with a red head standing in tall green grass" },
+      { file: "indian-robin.jpg", w: 1600, h: 1200, caption: "Indian robin in evening light", alt: "Small brown bird with a raised tail perched on a rock in orange light" },
+      { file: "woolly-necked-storks.jpg", w: 1600, h: 1200, caption: "Woolly-necked storks", alt: "Three dark storks with white necks standing on green grass" },
+      { file: "woolly-necked-storks-feeding.jpg", w: 1600, h: 1200, caption: "Woolly-necked storks feeding", alt: "Three dark storks with white necks, two with their heads lowered" },
+      { file: "barn-owl-chicks.jpg", w: 1600, h: 1200, caption: "Barn owl chicks", alt: "Three downy white owl chicks huddled together in a basket" }
+    ] },
+    { group: "Deer, mongoose and crocodile", perRow: 3, items: [
+      { file: "spotted-deer.jpg", w: 1600, h: 1200, caption: "Spotted deer with fawn", alt: "Spotted deer standing over its fawn among leafy branches" },
+      { file: "mongoose.jpg", w: 1600, h: 1200, caption: "Mongoose among fallen leaves", alt: "Mongoose lying on a roof covered with dry leaves" },
+      { file: "mugger-crocodile.jpg", w: 1600, h: 874, caption: "Mugger crocodile", alt: "Crocodile on dry ground with its jaws wide open" }
+    ] },
+    { group: "Butterflies, flowers and caves", perRow: 4, items: [
+      { file: "eggfly-butterfly.jpg", w: 960, h: 720, caption: "Eggfly butterfly", alt: "Black butterfly with blue and white patches, wings spread" },
+      { file: "eggfly-butterfly-stem.jpg", w: 720, h: 960, caption: "Eggfly butterfly on a flowering stem", alt: "Black butterfly with blue and white patches on a thin green stem" },
+      { file: "flame-lily.jpg", w: 1600, h: 1200, caption: "Flame lily", alt: "Red and yellow flame lily flowers with a hill behind" },
+      { file: "cave.jpg", w: 720, h: 960, caption: "Rock formations inside a cave", alt: "Folded brown and cream rock formations on a cave wall" }
+    ] }
+  ],
   email: "",        // a public address only
   links: [{ label: "LinkedIn", url: "https://www.linkedin.com/in/shant-kumar-sharma-a0b09144/" }]         // [{ label: "LinkedIn", url: "https://..." }]
 };
@@ -67,13 +94,29 @@ p:last-child{margin-bottom:0}
 .portrait{width:min(16rem,100%);height:auto;margin-bottom:1.5rem;display:block}
 .rows{display:grid;gap:1.75rem}
 .years{color:var(--contour);font-weight:600;font-variant-numeric:tabular-nums}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.25rem}
-figure{margin:0}
-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-figcaption{font-size:1rem;color:var(--soft);margin-top:.4rem}
+.jump{display:inline-block;margin-top:1.1rem;font-size:1.125rem;font-weight:600;color:var(--ink);background:var(--sheet);border:2px solid var(--ink);padding:.45rem 1rem;text-decoration:none;text-shadow:none}
+.jump:hover{background:var(--ink);color:var(--sheet)}
+#gallery .wrap{display:block}
+.group{margin-top:2.25rem}
+.group h3{margin-bottom:.8rem}
+.row{display:flex;gap:1rem;margin-bottom:1.1rem}
+figure{margin:0;min-width:0}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--wood);cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.shot:focus-visible,dialog button:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+figcaption{font-size:1rem;line-height:1.35;color:var(--soft);margin-top:.45rem}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:1rem;border:0;background:#0f1a14;color:#edf2ea}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.9rem}
+dialog img{width:100%;height:100%;object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center}
+.bar p{margin:0;flex:1 1 14rem}
+.bar button{font:inherit;color:inherit;background:none;border:1px solid #7f9687;padding:.45rem 1rem;min-height:2.75rem;cursor:pointer}
+dialog button:focus-visible{outline-color:#c3d9b4}
+.bar button:hover{background:#edf2ea;color:#0f1a14}
 .contact a{margin-right:1.5rem;overflow-wrap:anywhere}
 footer{padding-block:2rem;color:var(--soft);font-size:1rem}
 @media(max-width:44rem){section .wrap{grid-template-columns:1fr}section{padding-block:2.5rem}header{min-height:34rem}}
+@media(max-width:44rem){.row{display:contents}.shots{display:grid;grid-template-columns:1fr 1fr;gap:1rem .75rem}.shot img{aspect-ratio:4/3;object-fit:cover}.row:last-child figure:last-child:nth-child(odd){grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.draftbar{display:none}header{min-height:20rem}}
 </style>
@@ -84,16 +127,21 @@ footer{padding-block:2rem;color:var(--soft);font-size:1rem}
   <div class="wrap title">
     <h1>Shant Kumar Sharma</h1>
     <div class="role">Retired Divisional Forest Officer<div id="posting"></div></div>
+    <a class="jump" href="#gallery">See the photo gallery</a>
   </div>
 </header>
 <main>
   <section><div class="wrap"><h2>About</h2><div id="about"></div></div></section>
   <section><div class="wrap"><h2>Career and training</h2><div id="career" class="rows"></div></div></section>
   <section><div class="wrap"><h2>Areas of work</h2><div id="work" class="rows"></div></div></section>
-  <section><div class="wrap"><h2>From the field</h2><div id="photos" class="photos"></div></div></section>
+  <section id="gallery"><div class="wrap"><h2>Photo gallery</h2><div id="photos"></div></div></section>
   <section><div class="wrap"><h2>Contact</h2><div id="contact" class="contact"></div></div></section>
 </main>
 <footer><div class="wrap">This is a personal page, not an official website of any forest department.</div></footer>
+<dialog id="viewer" aria-label="Photo viewer">
+  <img id="big" src="data:," alt="">
+  <div class="bar"><p id="cap" aria-live="polite"></p><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div>
+</dialog>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -113,7 +161,19 @@ if(PAGE.portrait){ const i=el('img',null,'portrait'); i.src=PAGE.portrait; i.alt
 fill('about', about, 'Add: two or three sentences on background, education and approach to the job');
 fill('career', PAGE.career.map(c=>{ const d=el('div'); d.append(el('div',c.years,'years'),el('h3',c.title),el('div',c.place)); if(c.note) d.append(el('p',c.note)); return d; }), 'Add: postings with years, role and place');
 fill('work', PAGE.work.map(w=>{ const d=el('div'); d.append(el('h3',w.title),el('p',w.text)); if(w.link) d.append(link('Read more about '+w.title,w.link)); return d; }), 'Add: two to four projects, each with what was done and the result');
-fill('photos', PAGE.photos.map(p=>{ const f=el('figure'),i=el('img'); i.src=p.src; i.alt=p.caption; i.loading='lazy'; f.append(i,el('figcaption',p.caption)); return f; }), 'Add: field photos with captions');
+const all=[]; let at=0;
+function show(i){ at=(i+all.length)%all.length; const p=all[at]; $('big').src='images/'+p.file; $('big').alt=p.alt; $('cap').textContent=p.caption+' ('+(at+1)+' of '+all.length+')'; }
+fill('photos', PAGE.photos.map(g=>{
+  const box=el('div',null,'group'), shots=el('div',null,'shots'); box.append(el('h3',g.group),shots); let row;
+  g.items.forEach((p,k)=>{
+    if(k%g.perRow===0){ row=el('div',null,'row'); shots.append(row); }
+    const n=all.push(p)-1, f=el('figure'), b=el('button',null,'shot'), i=el('img');
+    f.style.flex=(p.w/p.h)+' 1 0'; b.type='button'; i.width=p.w; i.height=p.h; i.loading='lazy'; i.alt=p.alt; i.src='images/thumbs/'+p.file;
+    b.append(i); b.onclick=()=>{ show(n); $('viewer').showModal(); }; f.append(b,el('figcaption',p.caption)); row.append(f);
+  }); return box; }), 'Add: field photos with captions');
+if(!all.length) document.querySelector('.jump').remove();
+$('prev').onclick=()=>show(at-1); $('next').onclick=()=>show(at+1); $('close').onclick=()=>$('viewer').close();
+$('viewer').addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') show(at-1); if(e.key==='ArrowRight') show(at+1); });
 fill('contact', [...(PAGE.email?[link(PAGE.email,'mailto:'+PAGE.email)]:[]), ...PAGE.links.map(l=>link(l.label,l.url))], 'Add: a public email or profile link');
 
 /* Decorative contour map: invented terrain, not a real place */

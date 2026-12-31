@@ -4,7 +4,8 @@ A small site for GitHub Pages. No build step.
 
 | File | What it holds |
 |---|---|
-| `index.html` | Home: about him and his journey |
+| `index.html` | Home |
+| `about.html` | His life, career timeline and education |
 | `photos.html` | Photo gallery, and the stories behind some pictures |
 | `work.html` | His work and the story library |
 | `amarwara.html` | The interactive chapter Water for Amarwara |

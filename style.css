@@ -375,3 +375,24 @@ section[id]{scroll-margin-top:5rem}
 .tile.t4{color:var(--sheet)}
 @media(max-width:44rem){.pictured>img{height:74%;object-position:62% 50%}.pictured::after{background:linear-gradient(#0e1a1300 38%,#0e1a13 73%)}.pictured{min-height:86svh}}
 @media(min-width:44.01rem){.pictured{min-height:max(38rem,calc(100svh - 3.7rem))}.pictured>img{height:calc(100% - 11.5rem);object-position:50% 90%}.pictured::after{background:linear-gradient(#0e1a1300 calc(100% - 17rem),#0e1a13 calc(100% - 11.4rem))}.pictured .wrap{padding-bottom:1.8rem}.pictured h1{font-size:clamp(3rem,min(6.4vw,12svh),6.6rem);max-width:none}.pictured .back{margin-bottom:.2rem}.pictured .where{margin-top:.7rem}:lang(hi) .pictured h1{font-size:clamp(2.6rem,min(5.4vw,10svh),5.6rem)}}
+
+/* ---------- About page ---------- */
+.headrow p a{font-weight:650;white-space:nowrap}
+.bio{background:var(--sheet);color:var(--night)}.bio .longread>.pull{margin-bottom:0}
+.fields,.edu{background:var(--sheet);color:var(--night);padding-block:clamp(4rem,8vw,7rem)}
+.fields h2,.edu h2,.tline h2{font-size:clamp(3rem,7.4vw,7rem);line-height:.9;font-weight:750;text-wrap:balance}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,4vw,3.4rem) clamp(2rem,6vw,6rem);margin:clamp(2rem,4vw,3.5rem) 0 0}.fields .btn{margin-top:3rem;background:var(--night);color:var(--sheet)}.fields .btn:hover{background:var(--flame)}
+.fgrid h3{font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1.12;font-weight:650}.fgrid h3+p{margin-top:.6rem;font-size:1.3rem;line-height:1.5;max-width:34em}.when{font-weight:650;font-size:1.25rem}
+.tline{background:var(--moss);padding-block:clamp(4rem,8vw,7rem)}
+.tline ol{list-style:none;padding:0;margin:clamp(2rem,4vw,3.5rem) 0 0}
+.tline li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:.5rem 3rem;align-items:start;padding-block:clamp(1.5rem,2.6vw,2.3rem);border-top:1px solid #48664f}
+.ty span{font-size:clamp(3.6rem,8vw,7.4rem);color:var(--mist)}.ty small{display:block;font-size:1.5rem;font-stretch:100%;font-weight:600;letter-spacing:0;line-height:1.3;color:var(--mist);margin-top:.5rem}
+.tline li:last-child .ty span{color:var(--marigold)}
+.tline h3{font-size:clamp(1.6rem,2.8vw,2.5rem);line-height:1.15;font-weight:650}.tline li p{color:var(--mist);margin-top:.5rem;font-size:1.3rem;line-height:1.5;max-width:36em}
+.connect p{max-width:36em}
+:lang(hi) .fields h2,:lang(hi) .edu h2,:lang(hi) .tline h2{font-size:clamp(2.6rem,5.8vw,5.6rem);line-height:1.2}
+@media(max-width:62rem){.tabs .brand{font-size:1.4rem}.tabs nav a{padding:0 .8rem}}
+@media(max-width:44rem){.fgrid,.tline li{grid-template-columns:minmax(0,1fr)}.tabs nav a{padding:0 .2rem;font-size:.98rem;white-space:nowrap}.lang summary{padding:0 .45rem}.lang{margin-right:.3rem}}
+.edu{background:#dfe8dc}
+.open.slim h1{font-size:clamp(3.2rem,min(6.6vw,12svh),6.6rem)}.open.slim{min-height:min(82svh,48rem)}:lang(hi) .open.slim h1{font-size:clamp(2.7rem,min(5.4vw,9.5svh),5.4rem)}
+@media(max-width:60rem){.tabs .brand{display:none}.tabs .wrap{flex-wrap:nowrap}.tabs nav{flex:1}.lang{margin-left:auto}}

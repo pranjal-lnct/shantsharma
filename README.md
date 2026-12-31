@@ -32,6 +32,10 @@ After changing `style.css`, `site.js` or a `content.js` file, change the `?v=` n
 
 The last theme in the list sets the cover colour. `themes` must come from `stories/themes.json`, where new themes can be added. `area` is the place used for filtering, `place` is the full wording.
 
+Leave `year` out if it is not known. The story is then shown without a year.
+
+`news: name, name` lists published reports to show under the story. Each report is an entry in `stories/news.json` with its date, a short summary in our own words, the publisher and the link. Only add a report you have opened and read, and keep its real date.
+
 Every story follows the same shape. In the details, `problem`, `action` and `change` make the summary at the top. In the text:
 - `### Heading` starts a new part, and the first paragraph is shown larger
 - `> A short line` becomes a full-width standout line (write it as narration; do not present it as a quotation)

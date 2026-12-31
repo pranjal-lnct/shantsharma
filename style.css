@@ -396,3 +396,13 @@ section[id]{scroll-margin-top:5rem}
 .edu{background:#dfe8dc}
 .open.slim h1{font-size:clamp(3.2rem,min(6.6vw,12svh),6.6rem)}.open.slim{min-height:min(82svh,48rem)}:lang(hi) .open.slim h1{font-size:clamp(2.7rem,min(5.4vw,9.5svh),5.4rem)}
 @media(max-width:60rem){.tabs .brand{display:none}.tabs .wrap{flex-wrap:nowrap}.tabs nav{flex:1}.lang{margin-left:auto}}
+
+/* ---------- News beside a story, and the Shahdol chapter ---------- */
+.reports{margin-top:clamp(3rem,7vw,5.5rem);border-top:4px solid var(--c);padding-top:1.6rem}
+.reports h2{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.02;font-weight:750;font-stretch:80%;letter-spacing:-.015em}.reports>p{margin-top:.8rem;font-size:1.2rem;line-height:1.5;color:#3b4d41}
+.reports ol{list-style:none;padding:0;margin:1.6rem 0 0}.reports li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.3rem 1.4rem;padding-block:1.4rem;border-top:1px solid #b7c5b5}
+.reports .when{font-size:1.15rem;color:var(--c)}.reports h3{font-size:1.45rem;line-height:1.2;font-weight:680}.reports li div p{font-size:1.2rem;line-height:1.5;margin-top:.4rem}
+.reports a{display:inline-flex;align-items:center;min-height:2.75rem;font-size:1.15rem;font-weight:650;color:var(--night);text-underline-offset:.2em}
+:lang(hi) .reports h2{font-size:clamp(2rem,3.3vw,2.8rem);line-height:1.25}
+.chapter.salwood{background:#23422b}.chapter .plate{position:relative}.chapter .plate img{display:block;width:100%;height:auto;border-radius:1rem}
+@media(max-width:44rem){.reports li{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,44 @@
+{
+  "sal-borer-1998": {
+    "date": {"en": "February 1998", "hi": "फ़रवरी 1998"},
+    "title": {"en": "A beetle brings down the sal", "hi": "एक कीट ने साल को गिराया"},
+    "text": {"en": "Reporting from Amarkantak, then part of Shahdol district, the magazine counted about half a million sal trees already felled by late January. Foresters were trying to halt a borer epidemic.", "hi": "पत्रिका ने तब शहडोल ज़िले में रहे अमरकंटक से बताया कि जनवरी के अंत तक लगभग पाँच लाख साल वृक्ष काटे जा चुके थे। वनकर्मी साल बोरर कीट का प्रकोप रोकने की कोशिश में थे।"},
+    "source": "Down To Earth", "url": "https://www.downtoearth.org.in/coverage/eaten-hollow-21190"
+  },
+  "corridors-2014": {
+    "date": {"en": "2014 study", "hi": "2014 का अध्ययन"},
+    "title": {"en": "The route between two tiger reserves is mapped", "hi": "दो बाघ रिज़र्वों के बीच का रास्ता नक्शे पर"},
+    "text": {"en": "A national study picked out 32 major tiger corridors. Bandhavgarh to Sanjay Dubri is one of them, and it runs through the forests of North Shahdol. The government listed them all in this 2019 release.", "hi": "एक राष्ट्रीय अध्ययन ने बाघों के 32 प्रमुख गलियारे चुने। बांधवगढ़ से संजय दुबरी का गलियारा उनमें से एक है और उत्तर शहडोल के वनों से होकर जाता है। सरकार ने 2019 की इस विज्ञप्ति में सभी की सूची दी।"},
+    "source": "Press Information Bureau", "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1594508"
+  },
+  "north-shahdol-corridor": {
+    "date": {"en": "Reserve note", "hi": "रिज़र्व का विवरण"},
+    "title": {"en": "Thirty kilometres, broken in several places", "hi": "तीस किलोमीटर, कई जगह से टूटा हुआ"},
+    "text": {"en": "The tiger authority’s own description of the North Shahdol corridor: roughly 30 km long and 15 km across, used by tigers, and fragmented along the way.", "hi": "उत्तर शहडोल गलियारे के बारे में बाघ प्राधिकरण का अपना विवरण: लगभग 30 किमी लंबा, 15 किमी चौड़ा, बाघों के उपयोग में, और बीच-बीच में खंडित।"},
+    "source": "National Tiger Conservation Authority", "url": "https://ntca.gov.in/assets/uploads/briefnote/sanjay.pdf"
+  },
+  "restoration-2022": {
+    "date": {"en": "July 2022", "hi": "जुलाई 2022"},
+    "title": {"en": "North Shahdol goes on mending", "hi": "उत्तर शहडोल में वन जोड़ने का काम जारी"},
+    "text": {"en": "A conservation foundation returned 80 hectares of restored forest, planted with native trees and bamboo, to the North Shahdol division. Another 100 hectares were to follow at Masira in the Jaisinghnagar range.", "hi": "एक संरक्षण संस्था ने देशी वृक्षों और बाँस से सुधारा गया 80 हेक्टेयर वन उत्तर शहडोल वनमंडल को सौंपा। इसके बाद जयसिंहनगर परिक्षेत्र के मसीरा में 100 हेक्टेयर और होने थे।"},
+    "source": "Deccan Herald", "url": "https://www.deccanherald.com/india/restoration-of-forest-habitat-in-north-shahdol-forest-division-for-long-term-tiger-conservation-1131653.html"
+  },
+  "hariyali-2014": {
+    "date": {"en": "July 2014", "hi": "जुलाई 2014"},
+    "title": {"en": "Seven crore saplings in a week", "hi": "एक सप्ताह में सात करोड़ पौधे"},
+    "text": {"en": "Madhya Pradesh announced a week-long planting festival with a target of 70 million saplings, 11.4 million of them on the first day.", "hi": "मध्य प्रदेश ने सप्ताह भर के हरियाली महोत्सव की घोषणा की। लक्ष्य सात करोड़ पौधों का था, जिनमें से 1.14 करोड़ पहले ही दिन लगने थे।"},
+    "source": "Business Standard", "url": "https://www.business-standard.com/article/economy-policy/madhya-pradesh-to-start-hariyali-mahotsav-to-augment-forest-cover-114073001184_1.html"
+  },
+  "heat-2015": {
+    "date": {"en": "May 2015", "hi": "मई 2015"},
+    "title": {"en": "A May far hotter than usual", "hi": "असाधारण गर्मी वाली मई"},
+    "text": {"en": "Satellite readings showed many parts of India running about 5.5 °C hotter than usual for nearly two weeks. More than 2,500 people died across the country.", "hi": "उपग्रह के आँकड़ों में भारत के अनेक हिस्से लगभग दो सप्ताह तक सामान्य से क़रीब 5.5 °C अधिक गर्म रहे। देश भर में 2,500 से अधिक लोगों की मृत्यु हुई।"},
+    "source": "NASA Earth Observatory", "url": "https://science.nasa.gov/earth/earth-observatory/india-faces-deadly-heat-wave-85986/"
+  },
+  "survival-2026": {
+    "date": {"en": "September 2026", "hi": "सितंबर 2026"},
+    "title": {"en": "The same question reaches a tribunal", "hi": "वही सवाल अब न्यायाधिकरण में"},
+    "text": {"en": "In a case about plantations in Bhopal, the National Green Tribunal rejected the poor survival of saplings and ordered that those lost over five years be replaced.", "hi": "भोपाल के पौधारोपण से जुड़े मामले में राष्ट्रीय हरित अधिकरण ने पौधों के कम बचने को अस्वीकार्य माना और पाँच वर्षों में नष्ट हुए पौधों की जगह नए पौधे लगाने का आदेश दिया।"},
+    "source": "Free Press Journal", "url": "https://www.freepressjournal.in/bhopal/plantation-failure-green-tribunal-flags-poor-survival-of-saplings-seeks-accountability"
+  }
+}

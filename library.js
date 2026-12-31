@@ -2,8 +2,8 @@
 {
 const HIN=document.documentElement.lang==='hi', L=HIN?'hi':'en', BASE=document.documentElement.dataset.root??(HIN?'../':'');
 const ver=(document.querySelector('script[src*="library.js"]').src.match(/v=\w+/)||[''])[0];
-const W=HIN?{none:'इससे मेल खाती कोई कहानी नहीं मिली।',clear:'सभी कहानियाँ दिखाएँ',more:'और कहानियाँ दिखाएँ',n:(a,b)=>a===b?`${b} कहानियाँ`:`${b} में से ${a} कहानियाँ`,all:'सभी विषय',copied:'लिंक कॉपी हो गया',dec:d=>`${d} का दशक`,every:'सभी स्थान',any:'सभी वर्ष',fail:'कहानियाँ लोड नहीं हो सकीं। कृपया पृष्ठ दोबारा खोलें।'}
- :{none:'No story matches that.',clear:'Show all stories',more:'Show more stories',n:(a,b)=>a===b?`${b} ${b===1?'story':'stories'}`:`${a} of ${b} stories`,all:'All themes',copied:'Link copied',dec:d=>`${d}s`,every:'All places',any:'All years',fail:'The stories could not load. Please reopen the page.'};
+const W=HIN?{none:'इससे मेल खाती कोई कहानी नहीं मिली।',clear:'सभी कहानियाँ दिखाएँ',more:'और कहानियाँ दिखाएँ',n:(a,b)=>a===b?`${b} कहानियाँ`:`${b} में से ${a} कहानियाँ`,all:'सभी विषय',copied:'लिंक कॉपी हो गया',dec:d=>`${d} का दशक`,every:'सभी स्थान',any:'सभी वर्ष',noyear:'वर्ष ज्ञात नहीं',fail:'कहानियाँ लोड नहीं हो सकीं। कृपया पृष्ठ दोबारा खोलें।'}
+ :{none:'No story matches that.',clear:'Show all stories',more:'Show more stories',n:(a,b)=>a===b?`${b} ${b===1?'story':'stories'}`:`${a} of ${b} stories`,all:'All themes',copied:'Link copied',dec:d=>`${d}s`,every:'All places',any:'All years',noyear:'Year not recorded',fail:'The stories could not load. Please reopen the page.'};
 const mk=(t,x,c)=>{ const n=document.createElement(t); if(x!=null) n.textContent=x; if(c) n.className=c; return n; };
 let themes={};
 /* A cover drawn from the story's own name: the same story always gets the same hills */
@@ -15,7 +15,7 @@ function cover(id,theme,big){
     const p=document.createElementNS(NS,'path'); p.setAttribute('d',d+'Z'); p.setAttribute('stroke-width',i%5?1.1:2.4); s.append(p); }
   const c=mk('div',null,'cover'); c.style.setProperty('--c',themes[theme]?.colour||'#1b3023'); c.append(s); return c;
 }
-function dress(card,s){ const c=cover(s.id,s.th.at(-1)); if(s.ph){ const i=mk('img'); i.src=BASE+'images/thumbs/'+s.ph; i.alt=''; i.loading='lazy'; c.replaceChildren(i); } else c.append(mk('span',s.area,'giant')); c.append(mk('em',s.y)); card.prepend(c); }
+function dress(card,s){ const c=cover(s.id,s.th.at(-1)); if(s.ph){ const i=mk('img'); i.src=BASE+'images/thumbs/'+s.ph; i.alt=''; i.loading='lazy'; c.replaceChildren(i); } else c.append(mk('span',s.area,'giant')); if(+s.y) c.append(mk('em',s.y)); card.prepend(c); }
 const get=f=>fetch(BASE+f+'?'+ver).then(r=>{ if(!r.ok) throw r; return r.json(); });
 
 (async()=>{
@@ -34,9 +34,9 @@ const get=f=>fetch(BASE+f+'?'+ver).then(r=>{ if(!r.ok) throw r; return r.json();
   const T=tally(s=>s.th); [['',W.all,all.length],...Object.keys(themes).filter(k=>T.has(k)).map(k=>[k,themes[k][L],T.get(k)])].forEach(([k,t,n])=>{ const b=mk('button',t+' '); b.type='button'; b.append(mk('small',n)); b.dataset.k=k; b.onclick=()=>{ st.theme=k; st.n=24; draw(true); }; chips.append(b); });
   const fillSel=(e,first,opts)=>{ e.append(new Option(first,'')); opts.forEach(([v,t])=>e.append(new Option(t,v))); e.closest('label').hidden=opts.length<2; };
   fillSel(pl,W.every,[...tally(s=>s.area)].sort((a,b)=>a[0].localeCompare(b[0],L)).map(([k,n])=>[k,`${k} (${n})`]));
-  fillSel(de,W.any,[...tally(s=>Math.floor(s.y/10)*10)].sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k,`${W.dec(k)} (${n})`]));
+  fillSel(de,W.any,[...tally(s=>s.y?[Math.floor(s.y/10)*10]:[])].sort((a,b)=>a[0]-b[0]).map(([k,n])=>[k,`${W.dec(k)} (${n})`]));
   const card=s=>{ const a=mk('a',null,'scard'); a.href=`stories/${s.id}.html`; a.append(mk('h3',s.title),mk('p',s.place,'pl'),mk('p',s.sum)); dress(a,s); return a; };
-  const line=s=>{ const a=mk('a',null,'sline'); a.href=`stories/${s.id}.html`; a.append(mk('b',s.title),mk('span',st.view==='place'?s.y:s.place)); return a; };
+  const line=s=>{ const a=mk('a',null,'sline'); a.href=`stories/${s.id}.html`; a.append(mk('b',s.title),mk('span',st.view==='place'?s.y||'':s.place)); return a; };
   async function draw(push){
     const text=st.q?await loadFull():null, words=norm(st.q).split(/\s+/).filter(Boolean);
     const hit=all.filter(s=>(!st.theme||s.th.includes(st.theme))&&(!st.place||s.area===st.place)&&(!st.dec||Math.floor(s.y/10)*10==st.dec)&&(!words.length||(h=>words.every(w=>h.includes(w)))(norm([s.title,s.place,s.area,s.sum,s.y,s.other,text[s.id]||''].join(' ')))));
@@ -45,8 +45,8 @@ const get=f=>fetch(BASE+f+'?'+ver).then(r=>{ if(!r.ok) throw r; return r.json();
     if(!hit.length){ const b=mk('button',W.clear,'btn'); b.onclick=()=>{ Object.assign(st,{theme:'',place:'',dec:'',q:'',n:24}); draw(true); }; const d=mk('div',null,'none'); d.append(mk('p',W.none),b); box.append(d); }
     else if(st.view==='cards'){ const g=mk('div',null,'sgrid'); g.append(...hit.slice(0,st.n).map(card)); box.append(g);
       if(hit.length>st.n){ const b=mk('button',W.more,'btn'); b.onclick=async()=>{ const k=st.n; st.n+=24; await draw(); box.querySelectorAll('.scard')[k]?.focus({preventScroll:true}); }; const d=mk('div',null,'more'); d.append(b); box.append(d); } }
-    else { const m=new Map(); hit.forEach(s=>{ const k=st.view==='place'?s.area:s.y; m.has(k)?m.get(k).push(s):m.set(k,[s]); }); const ks=[...m.keys()].sort((a,b)=>st.view==='place'?a.localeCompare(b,L):a-b);
-      ks.forEach(k=>{ const g=mk('section',null,'sgroup'), d=mk('div',null,'slines'); d.append(...m.get(k).map(line)); g.append(mk('h3',k,'giant'),d); box.append(g); }); }
+    else { const m=new Map(); hit.forEach(s=>{ const k=st.view==='place'?s.area:s.y||9999; m.has(k)?m.get(k).push(s):m.set(k,[s]); }); const ks=[...m.keys()].sort((a,b)=>st.view==='place'?a.localeCompare(b,L):a-b);
+      ks.forEach(k=>{ const g=mk('section',null,'sgroup'), d=mk('div',null,'slines'); d.append(...m.get(k).map(line)); g.append(mk('h3',k===9999?W.noyear:k,'giant'),d); box.append(g); }); }
     if(push){ const p=new URLSearchParams(); if(st.theme)p.set('theme',st.theme); if(st.place)p.set('place',st.place); if(st.dec)p.set('years',st.dec); if(st.q)p.set('q',st.q); if(st.view!=='cards')p.set('view',st.view); history.replaceState(null,'',(p.size?'?'+p:location.pathname)+'#library'); }
   }
   let t; q.oninput=()=>{ clearTimeout(t); t=setTimeout(()=>{ st.q=q.value.trim(); st.n=24; draw(true); },180); }; q.onfocus=loadFull;

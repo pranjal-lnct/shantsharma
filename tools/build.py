@@ -13,8 +13,9 @@ read = lambda f: open(f, encoding="utf-8").read()
 def write(f, s):
     os.makedirs(os.path.dirname(f) or ".", exist_ok=True); open(f, "w", encoding="utf-8").write(s)
 themes = json.loads(read("stories/themes.json"))
-UI = {"en": dict(all="All stories", share="Share on WhatsApp", copy="Copy link", more="More stories", prev="Previous story", next="Next story", lib="Story library", glance="The story in brief", problem="The problem", action="What he did", change="What changed", mins="{} min read", drawn="Illustration"),
-      "hi": dict(all="सभी कहानियाँ", share="व्हाट्सऐप पर भेजें", copy="लिंक कॉपी करें", more="और कहानियाँ", prev="पिछली कहानी", next="अगली कहानी", lib="कहानी संग्रह", glance="कहानी संक्षेप में", problem="समस्या", action="उन्होंने क्या किया", change="क्या बदला", mins="{} मिनट में पढ़ें", drawn="रेखाचित्र")}
+news = json.loads(read("stories/news.json"))
+UI = {"en": dict(all="All stories", share="Share on WhatsApp", copy="Copy link", more="More stories", prev="Previous story", next="Next story", lib="Story library", glance="The story in brief", problem="The problem", action="What he did", change="What changed", mins="{} min read", drawn="Illustration", newsh="In the news", newsn="Published reports about these forests and the same problems, each with its own date. They are background, not reports about Shant Sharma’s own work.", read="Read it at {}"),
+      "hi": dict(all="सभी कहानियाँ", share="व्हाट्सऐप पर भेजें", copy="लिंक कॉपी करें", more="और कहानियाँ", prev="पिछली कहानी", next="अगली कहानी", lib="कहानी संग्रह", glance="कहानी संक्षेप में", problem="समस्या", action="उन्होंने क्या किया", change="क्या बदला", mins="{} मिनट में पढ़ें", drawn="रेखाचित्र", newsh="समाचारों में", newsn="इन्हीं वनों और इन्हीं समस्याओं पर प्रकाशित रिपोर्टें, अपनी-अपनी तारीख के साथ। ये पृष्ठभूमि के लिए हैं, शांत शर्मा के अपने काम की रिपोर्टें नहीं।", read="{} पर पढ़ें")}
 
 def parse(path):
     raw = read(path); m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
@@ -22,22 +23,27 @@ def parse(path):
     s = dict(re.findall(r"^(\w+):[ \t]*(.*?)[ \t]*$", m[1], re.M)); s["id"] = os.path.basename(path)[:-3]
     parts = re.split(r"^## (English|Hindi)[ \t]*$", m[2], flags=re.M)
     s["text"] = {k: [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", v) if p.strip()] for k, v in zip(parts[1::2], parts[2::2])}
-    for k in ("title", "place", "area", "year", "themes", "summary"):
+    for k in ("title", "place", "area", "themes", "summary"):
         if not s.get(k): sys.exit(f"{path}: '{k}' is missing")
     if not re.fullmatch(r"[a-z0-9-]+", s["id"]): sys.exit(f"{path}: file name may hold only a-z, 0-9 and -")
-    if not re.fullmatch(r"\d{4}", s["year"]): sys.exit(f"{path}: year must be four digits")
+    s["year"] = s.get("year", "")
+    if not re.fullmatch(r"(\d{4})?", s["year"]): sys.exit(f"{path}: year must be four digits, or left out if it is not known")
+    s["news"] = [n.strip() for n in s.get("news", "").split(",") if n.strip()]
+    for n in s["news"]:
+        if n not in news: sys.exit(f"{path}: news '{n}' is not in stories/news.json")
     s["themes"] = [t.strip() for t in s["themes"].split(",")]
     for t in s["themes"]:
         if t not in themes: sys.exit(f"{path}: theme '{t}' is not in stories/themes.json")
     if not s["text"].get("English"): sys.exit(f"{path}: '## English' text is missing")
     return s
 
-S = sorted((parse(f) for f in glob.glob("stories/source/*.md")), key=lambda s: (int(s["year"]), s.get("order", "5"), s["id"]))
+S = sorted((parse(f) for f in glob.glob("stories/source/*.md")), key=lambda s: (int(s["year"] or 9999), s.get("order", "5"), s["id"]))
+def at(s, L): return F(s, "place", L) + (", " + s["year"] if s["year"] else "")
 def pic(s): return s.get("photo") or (("art/" + s["art"]) if s.get("art") else "")
 def F(s, k, L): return (s.get(k + "_hi") if L == "hi" else None) or s.get(k, "")
 def body(s, L): return s["text"].get("Hindi") if L == "hi" and s["text"].get("Hindi") else s["text"]["English"]
 
-write("stories/index.json", json.dumps([dict(id=s["id"], y=int(s["year"]), th=s["themes"], ph=pic(s),
+write("stories/index.json", json.dumps([dict(id=s["id"], y=int(s["year"] or 0), th=s["themes"], ph=pic(s),
       **{L: [F(s, "title", L), F(s, "place", L), F(s, "area", L), F(s, "summary", L)] for L in ("en", "hi")}) for s in S], ensure_ascii=False, separators=(",", ":")))
 for L in ("en", "hi"):
     write(f"stories/text-{L}.json", json.dumps({s["id"]: " ".join(re.sub(r"^(###|>|!!)\s*|\[(scene|photo)[^\]]*\]", "", p) for p in body(s, L)) for s in S}, ensure_ascii=False, separators=(",", ":")))
@@ -65,13 +71,13 @@ def blocks(s, L):
     return "\n".join(out)
 
 def related(s):
-    score = lambda o: 3 * (o["area"] == s["area"]) + 2 * len(set(o["themes"]) & set(s["themes"])) - abs(int(o["year"]) - int(s["year"])) / 20
+    score = lambda o: 3 * (o["area"] == s["area"]) + 2 * len(set(o["themes"]) & set(s["themes"])) - (abs(int(o["year"]) - int(s["year"])) / 20 if o["year"] and s["year"] else 0)
     return sorted((o for o in S if o is not s), key=score, reverse=True)[:3]
 
 for L in ("en", "hi"):
     d, u = ("hi/" if L == "hi" else ""), UI[L]
     shell = read(d + "work.html")
-    items = "".join(f'<li><a href="stories/{s["id"]}.html">{E(F(s,"title",L))}</a> <span>{E(F(s,"place",L))}, {s["year"]}</span></li>' for s in S)
+    items = "".join(f'<li><a href="stories/{s["id"]}.html">{E(F(s,"title",L))}</a> <span>{E(at(s,L))}</span></li>' for s in S)
     new = re.sub(r"<!--stories-->.*?<!--/stories-->", lambda m: f'<!--stories--><ul class="plain">{items}</ul><!--/stories-->', shell, flags=re.S)
     write(d + "work.html", new)
     head, tail = shell[:shell.index('<div class="open">')], shell[shell.index("</main>") + 7:]
@@ -96,13 +102,15 @@ for L in ("en", "hi"):
         facts = "".join(f"<div><h2>{u[k]}</h2><p>{E(F(s,k,L))}</p></div>" for k in ("problem", "action", "change") if s.get(k))
         if facts: facts = f'<section class="facts" aria-label="{u["glance"]}"><div class="wrap">{facts}</div></section>'
         mins = u["mins"].format(max(1, round(len(" ".join(body(s, L)).split()) / 190)))
+        reports = "".join(f'<li><p class="when">{E(n["date"][L])}</p><div><h3>{E(n["title"][L])}</h3><p>{E(n["text"][L])}</p><a href="{E(n["url"])}" target="_blank" rel="noopener">{u["read"].format(E(n["source"]))}</a></div></li>' for n in (news[k] for k in s["news"]))
+        if reports: reports = f'<section class="reports" id="news"><h2>{u["newsh"]}</h2><p>{u["newsn"]}</p><ol>{reports}</ol></section>'
         tags = "".join(f'<a href="../work.html?theme={x}#library">{E(themes[x][L])}</a>' for x in s["themes"])
         nav = "".join(f'<a href="{o["id"]}.html"><span>{lab}</span><b>{E(F(o,"title",L))}</b></a>' if o else "<span></span>" for o, lab in ((S[i-1] if i else None, u["prev"]), (S[i+1] if i + 1 < len(S) else None, u["next"])))
         rel = "".join(f'<a class="scard" href="{o["id"]}.html" data-id="{o["id"]}" data-area="{E(F(o,"area",L))}" data-year="{o["year"]}" data-theme="{o["themes"][-1]}"{" data-photo=" + chr(34) + pic(o) + chr(34) if pic(o) else ""}><h3>{E(F(o,"title",L))}</h3><p>{E(F(o,"summary",L))}</p></a>' for o in related(s))
         write(d + f, h + f'''<main class="story-page"><article{' lang="en"' if fallback else ""}>
-<header class="shead{" pictured" if s.get("art") else ""}" data-id="{s["id"]}" data-theme="{s["themes"][-1]}">{art}<div class="wrap"><a class="back" href="../work.html#library">{u["all"]}</a><h1 class="giant">{E(t)}</h1><p class="where">{E(pl)}, {s["year"]} <span>{mins}</span></p></div></header>
+<header class="shead{" pictured" if s.get("art") else ""}" data-id="{s["id"]}" data-theme="{s["themes"][-1]}">{art}<div class="wrap"><a class="back" href="../work.html#library">{u["all"]}</a><h1 class="giant">{E(t)}</h1><p class="where">{E(at(s,L))} <span>{mins}</span></p></div></header>
 {facts}<div class="longread" style="--c:{themes[s["themes"][-1]]["colour"]}">{media}{blocks(s, L)}
-<div class="send"><div class="tags">{tags}</div><div class="share"><a class="btn wa" href="https://wa.me/?text={E(__import__("urllib.parse").parse.quote(t + " " + SITE + d + f))}">{u["share"]}</a><button class="copy" type="button">{u["copy"]}</button></div></div></div></article>
+{reports}<div class="send"><div class="tags">{tags}</div><div class="share"><a class="btn wa" href="https://wa.me/?text={E(__import__("urllib.parse").parse.quote(t + " " + SITE + d + f))}">{u["share"]}</a><button class="copy" type="button">{u["copy"]}</button></div></div></div></article>
 <nav class="snav wrap" aria-label="{u["lib"]}">{nav}</nav>
 {f'<section class="srel"><div class="wrap"><h2>{u["more"]}</h2><div class="sgrid">{rel}</div></div></section>' if rel else ""}</main>''' + tail)
     for f in glob.glob(d + "stories/*.html"):

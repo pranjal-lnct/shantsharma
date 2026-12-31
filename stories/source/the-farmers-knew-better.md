@@ -17,6 +17,9 @@ action: He sat with the elders, asked what they remembered, and matched it with 
 action_hi: वे बुज़ुर्गों के साथ बैठे, उनकी याद को सुना और उसे बारिश के अपने अध्ययन से मिलाया।
 change: The ponds held through the next heavy rains, and nearby wells came back to life.
 change_hi: अगली तेज़ बारिश में तालाब टिके रहे और आसपास के कुओं में फिर पानी आया।
+art: under-the-neem.webp
+art_alt: Farmers and an officer talking on a charpoy under a large neem tree
+art_alt_hi: बड़े नीम के नीचे चारपाई पर बात करते किसान और एक अधिकारी
 ---
 
 ## English
@@ -30,6 +33,8 @@ They had good reason. A contractor would arrive and dig a trench where a chart s
 Then the next fierce July storm would hit. The water tore straight through the earthen wall and flattened everything overnight. What remained was a scar in the field, and one more reason not to trust the next promise.
 
 > The chart had never stood in a July storm. The farmers had stood in forty.
+
+[photo: art/broken-bank.webp | Muddy floodwater bursting through an earthen bank in a storm | Illustration: a weak bank gives way in a July storm]
 
 ### A charpoy under the neem
 
@@ -68,6 +73,8 @@ The heavy rains returned the next season, and this time the banks held. The pond
 फिर जुलाई का अगला भीषण तूफ़ान आता। पानी मिट्टी की दीवार को चीरता हुआ निकलता और रातों-रात सब कुछ बहा ले जाता। बचता था खेत में एक घाव, और अगले वादे पर भरोसा न करने का एक और कारण।
 
 > चार्ट ने जुलाई का तूफ़ान कभी नहीं झेला था। किसानों ने चालीस झेले थे।
+
+[photo: art/broken-bank.webp | तूफ़ान में मिट्टी की मेड़ तोड़कर बहता मटमैला पानी | रेखाचित्र: जुलाई के तूफ़ान में टूटती कमज़ोर मेड़]
 
 ### नीम के नीचे चारपाई
 

@@ -13,8 +13,8 @@ read = lambda f: open(f, encoding="utf-8").read()
 def write(f, s):
     os.makedirs(os.path.dirname(f) or ".", exist_ok=True); open(f, "w", encoding="utf-8").write(s)
 themes = json.loads(read("stories/themes.json"))
-UI = {"en": dict(all="All stories", share="Share on WhatsApp", copy="Copy link", more="More stories", prev="Previous story", next="Next story", lib="Story library", glance="The story in brief", problem="The problem", action="What he did", change="What changed", mins="{} min read"),
-      "hi": dict(all="सभी कहानियाँ", share="व्हाट्सऐप पर भेजें", copy="लिंक कॉपी करें", more="और कहानियाँ", prev="पिछली कहानी", next="अगली कहानी", lib="कहानी संग्रह", glance="कहानी संक्षेप में", problem="समस्या", action="उन्होंने क्या किया", change="क्या बदला", mins="{} मिनट में पढ़ें")}
+UI = {"en": dict(all="All stories", share="Share on WhatsApp", copy="Copy link", more="More stories", prev="Previous story", next="Next story", lib="Story library", glance="The story in brief", problem="The problem", action="What he did", change="What changed", mins="{} min read", drawn="Illustration"),
+      "hi": dict(all="सभी कहानियाँ", share="व्हाट्सऐप पर भेजें", copy="लिंक कॉपी करें", more="और कहानियाँ", prev="पिछली कहानी", next="अगली कहानी", lib="कहानी संग्रह", glance="कहानी संक्षेप में", problem="समस्या", action="उन्होंने क्या किया", change="क्या बदला", mins="{} मिनट में पढ़ें", drawn="रेखाचित्र")}
 
 def parse(path):
     raw = read(path); m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
@@ -33,10 +33,11 @@ def parse(path):
     return s
 
 S = sorted((parse(f) for f in glob.glob("stories/source/*.md")), key=lambda s: (int(s["year"]), s.get("order", "5"), s["id"]))
+def pic(s): return s.get("photo") or (("art/" + s["art"]) if s.get("art") else "")
 def F(s, k, L): return (s.get(k + "_hi") if L == "hi" else None) or s.get(k, "")
 def body(s, L): return s["text"].get("Hindi") if L == "hi" and s["text"].get("Hindi") else s["text"]["English"]
 
-write("stories/index.json", json.dumps([dict(id=s["id"], y=int(s["year"]), th=s["themes"], ph=s.get("photo", ""),
+write("stories/index.json", json.dumps([dict(id=s["id"], y=int(s["year"]), th=s["themes"], ph=pic(s),
       **{L: [F(s, "title", L), F(s, "place", L), F(s, "area", L), F(s, "summary", L)] for L in ("en", "hi")}) for s in S], ensure_ascii=False, separators=(",", ":")))
 for L in ("en", "hi"):
     write(f"stories/text-{L}.json", json.dumps({s["id"]: " ".join(re.sub(r"^(###|>|!!)\s*|\[(scene|photo)[^\]]*\]", "", p) for p in body(s, L)) for s in S}, ensure_ascii=False, separators=(",", ":")))
@@ -80,7 +81,7 @@ for L in ("en", "hi"):
     keep = set()
     for i, s in enumerate(S):
         t, pl, su = F(s, "title", L), F(s, "place", L), F(s, "summary", L); f = f'stories/{s["id"]}.html'; keep.add(d + f)
-        img = f'{SITE}images/{s["photo"]}' if s.get("photo") else SITE + "images/shant-on-horseback.jpg"
+        img = f'{SITE}images/{pic(s)}' if pic(s) else SITE + "images/shant-on-horseback.jpg"
         h = head.replace("<html ", '<html data-root="' + ("../../" if L == "hi" else "../") + '" ', 1)
         h = re.sub(r"<title>.*?</title>", lambda m: f"<title>{E(t)} | {'शांत कुमार शर्मा' if L=='hi' else 'Shant Kumar Sharma'}</title>", h)
         for a, b in (('name="description"', su), ('property="og:title"', t), ('property="og:description"', su), ('property="og:image"', img)):
@@ -90,14 +91,16 @@ for L in ("en", "hi"):
         h = re.sub(r'(<a href=")[^"]*(" lang="en")', lambda m: m[1] + en + m[2], h); h = re.sub(r'(<a href=")[^"]*(" lang="hi")', lambda m: m[1] + hi + m[2], h)
         fallback = L == "hi" and not s["text"].get("Hindi")
         media = f'<figure class="wide"><img src="{"../../" if L=="hi" else "../"}images/{s["photo"]}" alt="{E(F(s,"photo_alt",L))}"><figcaption>{E(F(s,"photo_caption",L))}</figcaption></figure>' if s.get("photo") else ""
+        if s.get("art") and not os.path.exists("images/art/" + s["art"]): sys.exit(f"{s['id']}: images/art/{s['art']} not found")
+        art = f'<img src="{"../../" if L=="hi" else "../"}images/art/{s["art"]}" alt="{E(F(s,"art_alt",L))}" fetchpriority="high"><p class="drawn">{u["drawn"]}</p>' if s.get("art") else ""
         facts = "".join(f"<div><h2>{u[k]}</h2><p>{E(F(s,k,L))}</p></div>" for k in ("problem", "action", "change") if s.get(k))
         if facts: facts = f'<section class="facts" aria-label="{u["glance"]}"><div class="wrap">{facts}</div></section>'
         mins = u["mins"].format(max(1, round(len(" ".join(body(s, L)).split()) / 190)))
         tags = "".join(f'<a href="../work.html?theme={x}#library">{E(themes[x][L])}</a>' for x in s["themes"])
         nav = "".join(f'<a href="{o["id"]}.html"><span>{lab}</span><b>{E(F(o,"title",L))}</b></a>' if o else "<span></span>" for o, lab in ((S[i-1] if i else None, u["prev"]), (S[i+1] if i + 1 < len(S) else None, u["next"])))
-        rel = "".join(f'<a class="scard" href="{o["id"]}.html" data-id="{o["id"]}" data-area="{E(F(o,"area",L))}" data-year="{o["year"]}" data-theme="{o["themes"][-1]}"{" data-photo=" + chr(34) + o["photo"] + chr(34) if o.get("photo") else ""}><h3>{E(F(o,"title",L))}</h3><p>{E(F(o,"summary",L))}</p></a>' for o in related(s))
+        rel = "".join(f'<a class="scard" href="{o["id"]}.html" data-id="{o["id"]}" data-area="{E(F(o,"area",L))}" data-year="{o["year"]}" data-theme="{o["themes"][-1]}"{" data-photo=" + chr(34) + pic(o) + chr(34) if pic(o) else ""}><h3>{E(F(o,"title",L))}</h3><p>{E(F(o,"summary",L))}</p></a>' for o in related(s))
         write(d + f, h + f'''<main class="story-page"><article{' lang="en"' if fallback else ""}>
-<header class="shead" data-id="{s["id"]}" data-theme="{s["themes"][-1]}"><div class="wrap"><a class="back" href="../work.html#library">{u["all"]}</a><h1 class="giant">{E(t)}</h1><p class="where">{E(pl)}, {s["year"]} <span>{mins}</span></p></div></header>
+<header class="shead{" pictured" if s.get("art") else ""}" data-id="{s["id"]}" data-theme="{s["themes"][-1]}">{art}<div class="wrap"><a class="back" href="../work.html#library">{u["all"]}</a><h1 class="giant">{E(t)}</h1><p class="where">{E(pl)}, {s["year"]} <span>{mins}</span></p></div></header>
 {facts}<div class="longread" style="--c:{themes[s["themes"][-1]]["colour"]}">{media}{blocks(s, L)}
 <div class="send"><div class="tags">{tags}</div><div class="share"><a class="btn wa" href="https://wa.me/?text={E(__import__("urllib.parse").parse.quote(t + " " + SITE + d + f))}">{u["share"]}</a><button class="copy" type="button">{u["copy"]}</button></div></div></div></article>
 <nav class="snav wrap" aria-label="{u["lib"]}">{nav}</nav>

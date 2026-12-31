@@ -364,3 +364,14 @@ section[id]{scroll-margin-top:5rem}
 :lang(hi) .longread>h2{font-size:clamp(2rem,3.3vw,2.8rem);line-height:1.25}:lang(hi) .longread>.pull{font-size:clamp(2.1rem,4.8vw,4.5rem);line-height:1.24}:lang(hi) .longread{line-height:1.78}:lang(hi) .longread .lead{line-height:1.52}
 @media(max-width:44rem){.facts .wrap{grid-template-columns:minmax(0,1fr)}.shead .where span{display:block;margin:.2rem 0 0}.longread{font-size:1.28rem}}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.pull span,.longread aside{animation:rise ease-out both;animation-timeline:view();animation-range:entry 0% entry 80%}}}
+
+/* ---------- Illustrations ---------- */
+.pictured{min-height:min(88svh,54rem)}.pictured>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pictured::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e1a1300 30%,#0e1a13d1 82%,#0e1a13f0)}
+.pictured .wrap,.pictured .drawn{z-index:1}
+.drawn{position:absolute;top:1rem;right:1.2rem;background:#0e1a13a8;color:#fff;border-radius:1rem;padding:.1rem .8rem;font-size:1rem;font-weight:600}
+.whead.pic{position:relative;min-height:min(80svh,48rem);display:flex;align-items:flex-end;overflow:clip}.whead.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.whead.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e1a1300 15%,#0e1a13e0 78%,#0e1a13f5)}.whead.pic .wrap{position:relative;z-index:1}
+.tile.t4{color:var(--sheet)}
+@media(max-width:44rem){.pictured>img{height:74%;object-position:62% 50%}.pictured::after{background:linear-gradient(#0e1a1300 38%,#0e1a13 73%)}.pictured{min-height:86svh}}
+@media(min-width:44.01rem){.pictured{min-height:max(38rem,calc(100svh - 3.7rem))}.pictured>img{height:calc(100% - 11.5rem);object-position:50% 90%}.pictured::after{background:linear-gradient(#0e1a1300 calc(100% - 17rem),#0e1a13 calc(100% - 11.4rem))}.pictured .wrap{padding-bottom:1.8rem}.pictured h1{font-size:clamp(3rem,min(6.4vw,12svh),6.6rem);max-width:none}.pictured .back{margin-bottom:.2rem}.pictured .where{margin-top:.7rem}:lang(hi) .pictured h1{font-size:clamp(2.6rem,min(5.4vw,10svh),5.6rem)}}

@@ -17,6 +17,9 @@ action: He pushed for hand pumps in hamlets that had gone without.
 action_hi: उन्होंने वंचित टोलों में हैंडपंप लगवाने के लिए लगातार प्रयास किया।
 change: A daily walk of about a mile became a walk of a few minutes.
 change_hi: लगभग एक मील का रोज़ का रास्ता कुछ मिनटों का रह गया।
+art: before-sunrise.webp
+art_alt: Women carrying water pots on their heads along a path before dawn
+art_alt_hi: भोर से पहले सिर पर घड़े लिए पगडंडी पर चलती महिलाएँ
 ---
 
 ## English
@@ -46,6 +49,8 @@ Take the handle yourself.
 [scene]
 
 Then came a sputter, and a rush of muddy silt. And then a thick, clear arc of cold water splashed across the stone. The children cheered first and threw it over their faces. The elders just smiled.
+
+[photo: art/first-water.webp | Villagers and cheering children around a new hand pump as water pours out | Illustration: the first water]
 
 ### A morning given back
 
@@ -82,6 +87,8 @@ A chore of about a mile, repeated every day, had shrunk to a few minutes. The po
 [scene]
 
 फिर एक फुहार उठी और गाद भरा मटमैला पानी निकला। और फिर पत्थर पर ठंडे, साफ पानी की मोटी धार बह चली। सबसे पहले बच्चे खुशी से चिल्लाए और चेहरे पर पानी उछालने लगे। बुज़ुर्ग बस मुस्कुराए।
+
+[photo: art/first-water.webp | नए हैंडपंप से बहते पानी के पास खड़े गाँववाले और खुश होते बच्चे | रेखाचित्र: पहला पानी]
 
 ### लौटाई गई सुबह
 

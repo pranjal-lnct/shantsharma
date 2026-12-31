@@ -22,7 +22,7 @@ const get=f=>fetch(BASE+f+'?'+ver).then(r=>{ if(!r.ok) throw r; return r.json();
   const box=document.getElementById('storyList');
   try{ themes=await get('stories/themes.json'); }catch(e){ if(!box) return; }
   document.querySelectorAll('.scard[data-id]').forEach(a=>dress(a,{id:a.dataset.id,th:[a.dataset.theme],area:a.dataset.area,y:a.dataset.year,ph:a.dataset.photo}));
-  document.querySelectorAll('.shead').forEach(h=>h.prepend(cover(h.dataset.id,h.dataset.theme,true)));
+  document.querySelectorAll('.shead:not(.pictured)').forEach(h=>h.prepend(cover(h.dataset.id,h.dataset.theme,true)));
   document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{ const t=b.textContent; await navigator.clipboard.writeText(location.href.split('#')[0]); b.textContent=W.copied; setTimeout(()=>b.textContent=t,2000); });
   if(!box) return;
   let all; try{ all=(await get('stories/index.json')).map(s=>({id:s.id,y:s.y,th:s.th,ph:s.ph,title:s[L][0],place:s[L][1],area:s[L][2],sum:s[L][3],other:s[HIN?'en':'hi'].join(' ')})); }catch(e){ return; }

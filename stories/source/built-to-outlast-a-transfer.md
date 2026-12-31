@@ -17,6 +17,9 @@ action: He judged each pond and pump by whether it would still help families fiv
 action_hi: उन्होंने हर तालाब और हैंडपंप को इस कसौटी पर परखा कि वह पाँच गर्मियों बाद भी काम आएगा या नहीं।
 change: The children who first used the pumps are parents now.
 change_hi: जिन बच्चों ने पहली बार वे हैंडपंप चलाए, वे आज माता-पिता हैं।
+art: water-in-may.webp
+art_alt: Cattle and a woman with a pot beside a pond under a huge summer sun
+art_alt_hi: गर्मी के तेज़ सूरज के नीचे तालाब के किनारे मवेशी और घड़ा लिए एक महिला
 ---
 
 ## English
@@ -46,6 +49,8 @@ There is little to photograph in a pond that does its job. It fills in July. It 
 That was the point. The best sign that the work had succeeded was an ordinary summer, in which nobody had to talk about water at all.
 
 !! Why the size and the site matter | A pond loses water to the sun every day. A deep one in the right place loses it slowly enough to reach the next monsoon. A shallow one in the wrong place can be dry by winter, however good it looked on the day it was opened.
+
+[photo: art/pond-through-the-year.webp | One pond shown in July, October, January and May | Illustration: one pond in July, October, January and May]
 
 ### Long after he had packed
 
@@ -82,6 +87,8 @@ The work still speaks in the quietest way: in wells that hold on a little longer
 यही उद्देश्य था। काम सफल होने का सबसे अच्छा प्रमाण एक साधारण गर्मी थी, जिसमें किसी को पानी की बात ही न करनी पड़े।
 
 !! गहराई और जगह क्यों मायने रखती है | धूप हर दिन तालाब का पानी घटाती है। सही जगह बना गहरा तालाब इतना धीरे घटता है कि अगले मानसून तक पहुँच सके। गलत जगह बना उथला तालाब सर्दियों तक सूख सकता है, चाहे उद्घाटन के दिन कितना ही अच्छा दिखा हो।
+
+[photo: art/pond-through-the-year.webp | एक ही तालाब जुलाई, अक्टूबर, जनवरी और मई में | रेखाचित्र: एक तालाब जुलाई, अक्टूबर, जनवरी और मई में]
 
 ### उनके जाने के बहुत बाद
 

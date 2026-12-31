@@ -37,4 +37,6 @@ Every story follows the same shape. In the details, `problem`, `action` and `cha
 - `!! Title | text` makes a background note
 - `[photo: name.webp | description | caption]` places a photo, and `[scene]` the drawing named in `scene`
 
+`art: name.webp` shows a drawing from `images/art/` (small copy in `images/thumbs/art/`) as the opening and cover, marked as an illustration. A real `photo` replaces it on the cover.
+
 Optional: `photo: name.webp` (with a small copy in `images/thumbs/`), `photo_alt`, `photo_caption`. Any field can have a Hindi version ending in `_hi`.

@@ -17,6 +17,9 @@ action: He walked the ridges in the monsoon and marked where the land could hold
 action_hi: वे मानसून में टीलों पर चले और पहचाना कि ज़मीन पानी कहाँ रोक सकती है।
 change: Earthen ponds slowed the runoff and kept water near the villages after the rains.
 change_hi: मिट्टी के तालाबों ने बहाव धीमा किया और बारिश के बाद भी गाँव के पास पानी बनाए रखा।
+art: walking-rain.webp
+art_alt: A man with a cloth bag walking along a red-earth ridge in heavy rain
+art_alt_hi: तेज़ बारिश में कपड़े का थैला लिए लाल मिट्टी के टीले पर चलता एक व्यक्ति
 ---
 
 ## English
@@ -46,6 +49,8 @@ What came out of those muddy walks was simple. Earthen storage ponds would be bu
 There were no grand speeches and no wasted concrete. There were deep, well-placed basins that slowed the rushing rain and gave it time to sink into the ground.
 
 !! Why a pond helps a well | Fast water runs over the surface and is gone. When a pond holds it still, some of it seeps down through the soil and tops up the groundwater that nearby wells draw from. The pond you can see is only half the store.
+
+[photo: art/pond-after-rain.webp | A wide earthen pond beside a village, with cattle drinking at the edge | Illustration: a village pond after the rains]
 
 ### After the clouds had gone
 
@@ -80,6 +85,8 @@ The rains ended, as they always do. This time the water did not leave with them.
 न बड़े भाषण, न व्यर्थ का कंक्रीट। केवल गहरे और सही जगह बने तालाब, जो दौड़ते पानी को धीमा करें और उसे धरती में उतरने का समय दें।
 
 !! तालाब से कुएँ को क्या लाभ | तेज़ बहता पानी सतह से निकल जाता है। जब तालाब उसे रोकता है, तो उसका कुछ भाग मिट्टी से रिसकर उस भूजल को भरता है जिससे आसपास के कुओं को पानी मिलता है। जो तालाब दिखता है, वह भंडार का केवल आधा हिस्सा है।
+
+[photo: art/pond-after-rain.webp | गाँव के पास मिट्टी का चौड़ा तालाब, किनारे पानी पीते मवेशी | रेखाचित्र: बारिश के बाद गाँव का तालाब]
 
 ### बादलों के जाने के बाद
 

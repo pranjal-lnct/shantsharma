@@ -22,7 +22,8 @@ h1{font-size:min(13.2vw,12.3rem,25svh);white-space:nowrap}
 .ground .wrap{position:relative}
 h2{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.2;font-weight:600}
 .lead{max-width:44ch;margin-top:.5rem}
-.places{margin-top:clamp(1.5rem,4vw,3rem);font-size:clamp(3.7rem,12.2vw,12.5rem);display:flex;flex-wrap:wrap;gap:.06em .28em;padding:0;list-style:none}
+.places{margin-top:clamp(1.8rem,4vw,3.2rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.8rem,3.4vw,3.2rem) clamp(1.5rem,4vw,4rem);padding:0;list-style:none}
+.places h3{font-size:clamp(3.4rem,8.4vw,8.2rem);line-height:.95;margin:0 0 .5rem}.places p{font-size:1.35rem;line-height:1.4;margin:0}
 
 .work{background:var(--sheet);color:var(--night);padding-block:clamp(4.5rem,10vw,9rem)}
 .deeds{margin-top:clamp(2rem,5vw,4rem);display:grid;gap:clamp(2rem,4vw,3.5rem)}
@@ -238,7 +239,7 @@ section[id]{scroll-margin-top:5rem}
 :lang(hi) .slide h1,:lang(hi) .slide h2{font-size:min(10vw,9.4rem,18svh)}
 :lang(hi) .open h1{font-size:clamp(3rem,min(12vw,16svh),11rem)}
 :lang(hi) .headrow h2{font-size:clamp(2.7rem,6vw,5.8rem)}
-:lang(hi) .places{font-size:clamp(3rem,10vw,10rem);line-height:1.2}
+:lang(hi) .places h3{font-size:clamp(2.8rem,6.6vw,6.6rem);line-height:1.2}
 :lang(hi) .deeds h3{font-size:clamp(2.4rem,5.6vw,5.4rem)}
 :lang(hi) .tale h2{font-size:clamp(2.2rem,4.4vw,4.2rem)}
 :lang(hi) .people h2,:lang(hi) .behind h2{font-size:clamp(2.6rem,7vw,7rem)}
@@ -434,3 +435,4 @@ section[id]{scroll-margin-top:5rem}
 .award{background:var(--marigold);color:var(--night);padding-block:clamp(3.2rem,7vw,6rem)}
 .award h2{font-size:clamp(2.9rem,8vw,7.6rem);line-height:.92;max-width:11em;text-wrap:balance;margin-block:.3rem 1.2rem}:lang(hi) .award h2{font-size:clamp(2.4rem,6vw,5.8rem);line-height:1.2}
 .award p{font-size:clamp(1.35rem,2.2vw,1.9rem);line-height:1.4}.award .kind{font-weight:650}
+@media(max-width:44rem){.places{grid-template-columns:minmax(0,1fr)}}

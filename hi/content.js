@@ -6,7 +6,8 @@ PAGE.photos.forEach(g=>{ g.name=({
   "Vultures": "गिद्ध",
   "Deer, mongoose and crocodile": "चीतल, नेवला और मगर",
   "Sundews, plants that catch insects": "ड्रोसेरा, कीट पकड़ने वाले पौधे",
-  "Butterflies, flowers and caves": "तितलियाँ, फूल और गुफाएँ"
+  "Butterflies, flowers and caves": "तितलियाँ, फूल और गुफाएँ",
+  "Trees and places": "पेड़ और स्थान"
 })[g.group]||g.group; });
 const CAPTIONS={
   "shant-on-horseback.webp": "घोड़े पर सवार शांत जी",
@@ -40,6 +41,18 @@ const CAPTIONS={
   "eggfly-butterfly.webp": "एगफ्लाई तितली",
   "eggfly-butterfly-stem.webp": "फूलों की डंडी पर एगफ्लाई तितली",
   "flame-lily.webp": "कलिहारी",
-  "cave.webp": "गुफा के भीतर चट्टानी आकृतियाँ"
+  "cave.webp": "गुफा के भीतर चट्टानी आकृतियाँ",
+  "shant-elephant-calf.webp": "हाथी के बच्चे के साथ",
+  "shant-snow-mountains.webp": "बर्फ़ से ढके पहाड़ों के बीच",
+  "shant-by-the-river.webp": "पहाड़ी नदी के किनारे",
+  "shant-portrait.webp": "शांत कुमार शर्मा",
+  "shant-bamboo.webp": "बाँस के झुरमुट के सामने",
+  "shant-turban.webp": "साफ़े में",
+  "shant-walking-in-snow.webp": "बर्फ़ पर सैर",
+  "shant-rose-petals.webp": "गुलाब की पंखुड़ियों से भरे कुंड के पास, अप्रैल 2012",
+  "shant-exhibition.webp": "भारत के प्रधानमंत्रियों पर प्रदर्शनी में",
+  "shant-cue-sports.webp": "निशाना साधते हुए",
+  "many-stemmed-tree.webp": "अनेक तनों वाला पुराना पेड़",
+  "red-bungalow.webp": "विशाल पेड़ की छाया में लाल बंगला"
 };
 PAGE.photos.forEach(g=>g.items.forEach(p=>{ if(CAPTIONS[p.file]) p.caption=p.alt=CAPTIONS[p.file]; }));

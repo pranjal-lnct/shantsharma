@@ -418,3 +418,19 @@ section[id]{scroll-margin-top:5rem}
 :lang(hi) .posts p{line-height:1.3;font-size:clamp(1.9rem,3.7vw,3.3rem)}
 @media(max-width:44rem){.posts li{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:44.01rem) and (max-width:61.99rem){.line{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Portrait and pictures on the About page ---------- */
+.longread>.biotop{grid-column:1/-1;width:min(66rem,100% - 2.5rem);margin-inline:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(1.6rem,4vw,3.6rem);align-items:center;margin-bottom:clamp(1.6rem,4vw,3rem)}
+.biotop img{display:block;width:100%;height:auto;border-radius:1rem}.biotop p+p{margin-top:1.15em}
+.life{background:var(--sheet);color:var(--night);padding-block:clamp(4rem,8vw,7rem)}
+.life h2{font-size:clamp(3rem,7.4vw,7rem);line-height:.9;text-wrap:balance}:lang(hi) .life h2{font-size:clamp(2.6rem,5.8vw,5.6rem);line-height:1.2}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(13rem,22vw,19rem);gap:1rem;margin-block:clamp(2rem,4vw,3.5rem)}
+.mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:1rem}.mosaic .big{grid-column:span 2;grid-row:span 2}.mosaic .wide2{grid-column:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}.mosaic .big img{object-position:30% 50%}.mosaic .wide2 img{object-position:50% 38%}
+.mosaic figcaption{position:absolute;inset:auto 0 0;padding:2.6rem 1rem .8rem;color:#fff;font-size:1.15rem;line-height:1.3;font-weight:600;background:linear-gradient(transparent,rgb(8 18 12/.82))}
+@media(max-width:44rem){.longread>.biotop{grid-template-columns:minmax(0,1fr)}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.mosaic .big,.mosaic .wide2{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}.mosaic figure{aspect-ratio:4/5}}
+
+/* ---------- Award ---------- */
+.award{background:var(--marigold);color:var(--night);padding-block:clamp(3.2rem,7vw,6rem)}
+.award h2{font-size:clamp(2.9rem,8vw,7.6rem);line-height:.92;max-width:11em;text-wrap:balance;margin-block:.3rem 1.2rem}:lang(hi) .award h2{font-size:clamp(2.4rem,6vw,5.8rem);line-height:1.2}
+.award p{font-size:clamp(1.35rem,2.2vw,1.9rem);line-height:1.4}.award .kind{font-weight:650}

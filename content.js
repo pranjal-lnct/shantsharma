@@ -1,10 +1,14 @@
-/* ---------- EDIT HERE: photos, community stories and contact links ---------- */
+/* ---------- EDIT HERE: photos, work stories and contact links ---------- */
 const PAGE = {
-  // Work with tribal communities. This chapter stays hidden until stories has at least one entry:
+  // Stories on the "His work" page. Add one entry per story:
   // { title: "", text: "", place: "", years: "", photo: "images/name.jpg", alt: "" }  (photo is optional)
-  communities: { heading: "With tribal communities", intro: "", stories: [] },
+  stories: [],
   // Full pictures go in images/, small copies with the same name in images/thumbs/
   photos: [
+    { group: "Shant", perRow: 2, items: [
+      { file: "shant-on-horseback.jpg", w: 1600, h: 1200, caption: "Shant on horseback", alt: "Shant Kumar Sharma riding a brown and white horse past trees" },
+      { file: "shant-wildlife-week.jpg", w: 2048, h: 1238, caption: "Wildlife Week, Madhya Pradesh Forest Department", alt: "Officials in white shirts on a decorated stage looking at a blue folder, with a Hindi Wildlife Week banner behind them" }
+    ] },
     { group: "Tigers and lions", perRow: 2, items: [
       { file: "tiger-resting.jpg", w: 1600, h: 965, caption: "Tiger resting beside its meal", alt: "Tiger lying in dry grass under trees with meat between its front paws" },
       { file: "tiger-feeding.jpg", w: 1600, h: 1200, caption: "Tiger feeding", alt: "Tiger lying in the shade and eating, looking towards the camera" },

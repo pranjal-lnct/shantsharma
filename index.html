@@ -51,6 +51,15 @@ const PAGE = {
       { file: "woolly-necked-storks-feeding.jpg", w: 1600, h: 1200, caption: "Woolly-necked storks feeding", alt: "Three dark storks with white necks, two with their heads lowered" },
       { file: "barn-owl-chicks.jpg", w: 1600, h: 1200, caption: "Barn owl chicks", alt: "Three downy white owl chicks huddled together in a basket" }
     ] },
+    { group: "Vultures", perRow: 4, items: [
+      { file: "vulture-wings-spread.jpg", w: 960, h: 720, caption: "Vulture with wings spread", alt: "Vulture standing on dry grass with both wings held open" },
+      { file: "vultures-facing.jpg", w: 960, h: 736, caption: "Vultures facing each other", alt: "Vultures standing apart on dry ground, facing each other" },
+      { file: "vulture-on-ridge.jpg", w: 960, h: 720, caption: "Vulture on a ridge", alt: "Single vulture standing upright on a grassy ridge against a pale sky" },
+      { file: "vultures-in-tree.jpg", w: 1600, h: 1200, caption: "Pair of vultures in a bare tree", alt: "Two vultures perched side by side on a leafless tree" },
+      { file: "three-vultures.jpg", w: 960, h: 710, caption: "Three vultures on open grassland", alt: "Three vultures spaced along a dry grassy ridge, one preening" },
+      { file: "vulture-sunning.jpg", w: 960, h: 720, caption: "Vulture opening its wings on a slope", alt: "Vulture with open wings on a dry slope, another at the edge of the picture" },
+      { file: "vultures-below-hill.jpg", w: 960, h: 720, caption: "Vultures resting below a hill", alt: "Four vultures resting on dry ground below a scrubby hill" }
+    ] },
     { group: "Deer, mongoose and crocodile", perRow: 3, items: [
       { file: "spotted-deer.jpg", w: 1600, h: 1200, caption: "Spotted deer with fawn", alt: "Spotted deer standing over its fawn among leafy branches" },
       { file: "mongoose.jpg", w: 1600, h: 1200, caption: "Mongoose among fallen leaves", alt: "Mongoose lying on a roof covered with dry leaves" },
@@ -116,7 +125,7 @@ dialog button:focus-visible{outline-color:#c3d9b4}
 .contact a{margin-right:1.5rem;overflow-wrap:anywhere}
 footer{padding-block:2rem;color:var(--soft);font-size:1rem}
 @media(max-width:44rem){section .wrap{grid-template-columns:1fr}section{padding-block:2.5rem}header{min-height:34rem}}
-@media(max-width:44rem){.row{display:contents}.shots{display:grid;grid-template-columns:1fr 1fr;gap:1rem .75rem}.shot img{aspect-ratio:4/3;object-fit:cover}.row:only-child figure:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:44rem){.row{display:contents}.shots{display:grid;grid-template-columns:1fr 1fr;gap:1rem .75rem}.shot img{aspect-ratio:4/3;object-fit:cover}.wide{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.draftbar{display:none}header{min-height:20rem}}
 </style>
@@ -170,6 +179,7 @@ fill('photos', PAGE.photos.map(g=>{
     const n=all.push(p)-1, f=el('figure'), b=el('button',null,'shot'), i=el('img');
     f.style.flex=(p.w/p.h)+' 1 0'; b.type='button'; i.width=p.w; i.height=p.h; i.loading='lazy'; i.alt=p.alt; i.src='images/thumbs/'+p.file;
     b.append(i); b.onclick=()=>{ show(n); $('viewer').showModal(); }; f.append(b,el('figcaption',p.caption)); row.append(f);
+    if(k===g.items.length-1 && k%2===0) f.className='wide';
   }); return box; }), 'Add: field photos with captions');
 if(!all.length) document.querySelector('.jump').remove();
 $('prev').onclick=()=>show(at-1); $('next').onclick=()=>show(at+1); $('close').onclick=()=>$('viewer').close();

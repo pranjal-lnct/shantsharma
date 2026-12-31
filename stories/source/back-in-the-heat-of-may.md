@@ -51,6 +51,8 @@ He came back in May, when the grass had gone brittle and yellow and heat shimmer
 
 He was not asking how many had been planted. He was looking for the ones still standing: still green, still throwing a small patch of shade, still giving a ground-nesting bird somewhere to hide.
 
+[photo: ai/checking-the-saplings.webp | AI-generated image of an officer crouching to check the leaves of a young tree in dry ground while two villagers look on | AI-generated image, not a photograph: checking a sapling in the dry months, as it might have looked]
+
 > How many are still alive?
 
 ### What the rows became
@@ -92,6 +94,8 @@ A forester plants for a forest he may never be posted there to see. The honest t
 वे मई में लौटे, जब घास सूखकर पीली और भुरभुरी हो चुकी थी और खुली चट्टानों से लपटें उठती लगती थीं। वे धूल में मऊ और अखेतपुर के बाहर उन्हीं कतारों में चले, एक के बाद एक।
 
 वे यह नहीं पूछ रहे थे कि कितने पौधे लगाए गए थे। वे उन्हें खोज रहे थे जो अब भी खड़े थे: अब भी हरे, अब भी छाया का एक छोटा टुकड़ा बनाते, अब भी ज़मीन पर घोंसला बनाने वाले किसी पक्षी को छिपने की जगह देते।
+
+[photo: ai/checking-the-saplings.webp | AI से बनाया गया चित्र: सूखी ज़मीन पर झुककर एक छोटे पेड़ की पत्तियाँ जाँचते अधिकारी, पास खड़े दो ग्रामीण | AI से बनाया गया चित्र, वास्तविक फ़ोटो नहीं: सूखे महीनों में पौधे की जाँच कुछ ऐसी रही होगी]
 
 > कितने अब भी जीवित हैं?
 

@@ -14,8 +14,8 @@ def write(f, s):
     os.makedirs(os.path.dirname(f) or ".", exist_ok=True); open(f, "w", encoding="utf-8").write(s)
 themes = json.loads(read("stories/themes.json"))
 news = json.loads(read("stories/news.json"))
-UI = {"en": dict(all="All stories", share="Share on WhatsApp", copy="Copy link", more="More stories", prev="Previous story", next="Next story", lib="Story library", glance="The story in brief", problem="The problem", action="What he did", change="What changed", mins="{} min read", drawn="Illustration", newsh="In the news", newsn="Published reports about these forests and the same problems, each with its own date. They are background, not reports about Shant Sharma’s own work.", read="Read it at {}"),
-      "hi": dict(all="सभी कहानियाँ", share="व्हाट्सऐप पर भेजें", copy="लिंक कॉपी करें", more="और कहानियाँ", prev="पिछली कहानी", next="अगली कहानी", lib="कहानी संग्रह", glance="कहानी संक्षेप में", problem="समस्या", action="उन्होंने क्या किया", change="क्या बदला", mins="{} मिनट में पढ़ें", drawn="रेखाचित्र", newsh="समाचारों में", newsn="इन्हीं वनों और इन्हीं समस्याओं पर प्रकाशित रिपोर्टें, अपनी-अपनी तारीख के साथ। ये पृष्ठभूमि के लिए हैं, शांत शर्मा के अपने काम की रिपोर्टें नहीं।", read="{} पर पढ़ें")}
+UI = {"en": dict(all="All stories", share="Share on WhatsApp", copy="Copy link", more="More stories", prev="Previous story", next="Next story", lib="Story library", glance="The story in brief", problem="The problem", action="What he did", change="What changed", mins="{} min read", drawn="Illustration", ai="AI-generated image", newsh="In the news", newsn="Published reports about these forests and the same problems, each with its own date. They are background, not reports about Shant Sharma’s own work.", read="Read it at {}"),
+      "hi": dict(all="सभी कहानियाँ", share="व्हाट्सऐप पर भेजें", copy="लिंक कॉपी करें", more="और कहानियाँ", prev="पिछली कहानी", next="अगली कहानी", lib="कहानी संग्रह", glance="कहानी संक्षेप में", problem="समस्या", action="उन्होंने क्या किया", change="क्या बदला", mins="{} मिनट में पढ़ें", drawn="रेखाचित्र", ai="AI से बनाया गया चित्र", newsh="समाचारों में", newsn="इन्हीं वनों और इन्हीं समस्याओं पर प्रकाशित रिपोर्टें, अपनी-अपनी तारीख के साथ। ये पृष्ठभूमि के लिए हैं, शांत शर्मा के अपने काम की रिपोर्टें नहीं।", read="{} पर पढ़ें")}
 
 def parse(path):
     raw = read(path); m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
@@ -66,7 +66,7 @@ def blocks(s, L):
         elif p.startswith("[photo:"):
             f, a, c = ([q.strip() for q in p[7:-1].split("|")] + ["", ""])[:3]
             if not os.path.exists("images/" + f): sys.exit(f"{s['id']}: images/{f} not found")
-            out.append(f'<figure class="wide"><img src="{root}images/{f}" alt="{E(a)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>')
+            out.append(f'<figure class="wide"><img src="{root}images/{f}" alt="{E(a)}" loading="lazy">{f'<span class="drawn">{UI[L]["ai"]}</span>' if f.startswith("ai/") else ""}<figcaption>{E(c)}</figcaption></figure>')
         else: out.append(f'<p{" class=" + chr(34) + "lead" + chr(34) if first else ""}>{E(p)}</p>'); first = False
     return "\n".join(out)
 

@@ -406,3 +406,5 @@ section[id]{scroll-margin-top:5rem}
 :lang(hi) .reports h2{font-size:clamp(2rem,3.3vw,2.8rem);line-height:1.25}
 .chapter.salwood{background:#23422b}.chapter .plate{position:relative}.chapter .plate img{display:block;width:100%;height:auto;border-radius:1rem}
 @media(max-width:44rem){.reports li{grid-template-columns:minmax(0,1fr)}}
+.longread figure.wide{position:relative}.longread figure .drawn{font-size:1.05rem}
+@media(max-width:44rem){.longread figure .drawn{position:static;display:inline-block;margin-top:.7rem;background:var(--night)}}

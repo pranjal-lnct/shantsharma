@@ -57,6 +57,8 @@ He kept the drive to native species that live comfortably with sal: trees to clo
 
 The people of the villages were not brought in as spectators, or only as hired hands. They were treated as custodians. What they remembered of the forest helped decide what was planted, and where.
 
+[photo: ai/planting-with-the-village.webp | AI-generated image of an officer walking with village elders beside a tall forest while many villagers plant saplings in red earth | AI-generated image, not a photograph: elders and villagers at a planting, as it might have looked]
+
 ### The forest they guarded
 
 That changed what happened after the planting. Saplings chosen with the village were looked after by the village, and losses to grazing and damage fell sharply.
@@ -100,6 +102,8 @@ Slowly, the isolated pockets near Thadi Pathar and Barachh began to join. No one
 [photo: art/mending-the-canopy.webp | साल के दो झुरमुटों के बीच लाल मिट्टी की खाली जगह में पौधे लगाते ग्रामीण, और वन के किनारे हिरण | रेखाचित्र: साल के दो झुरमुटों के बीच की खाली जगह को भरते देशी पौधे]
 
 गाँव के लोगों को दर्शक या केवल मज़दूर बनाकर नहीं लाया गया। उन्हें वन का संरक्षक माना गया। वन की उनकी स्मृति से तय हुआ कि क्या लगेगा और कहाँ लगेगा।
+
+[photo: ai/planting-with-the-village.webp | AI से बनाया गया चित्र: ऊँचे वन के पास गाँव के बुज़ुर्गों के साथ चलते एक अधिकारी, और लाल मिट्टी में पौधे लगाते ग्रामीण | AI से बनाया गया चित्र, वास्तविक फ़ोटो नहीं: गाँव के साथ पौधारोपण कुछ ऐसा रहा होगा]
 
 ### जिस वन की उन्होंने रखवाली की
 

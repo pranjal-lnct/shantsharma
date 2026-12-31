@@ -1,8 +1,5 @@
-/* ---------- EDIT HERE: photos, work stories and contact links ---------- */
+/* ---------- EDIT HERE: photos and contact links ---------- */
 const PAGE = {
-  // Stories on the "His work" page. Add one entry per story:
-  // { title: "", text: "", place: "", years: "", photo: "images/name.webp", alt: "" }  (photo is optional)
-  stories: [],
   // Full pictures go in images/, small copies with the same name in images/thumbs/
   photos: [
     { group: "Shant", perRow: 2, items: [

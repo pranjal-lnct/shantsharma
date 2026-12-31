@@ -1,11 +1,8 @@
 document.body.append(Object.assign(document.createElement('div'),{className:'progress'}));
-const HI=document.documentElement.lang==='hi', ROOT=HI?'../':'';
+const HI=document.documentElement.lang==='hi', ROOT=document.documentElement.dataset.root??(HI?'../':'');
 const nOf=(a,b)=>HI?b+' में से '+a:a+' of '+b;
 const $=id=>document.getElementById(id);
 function el(tag,text,cls){ const n=document.createElement(tag); if(text) n.textContent=text; if(cls) n.className=cls; return n; }
-if($('stories')) $('stories').append(...PAGE.stories.map(x=>{ const a=el('article',null,x.photo?'':'plain'), d=el('div');
-  if(x.photo){ const i=el('img'); i.src=ROOT+x.photo; i.alt=x.alt||''; i.loading='lazy'; a.append(i); }
-  d.append(el('h3',x.title)); const w=[x.place,x.years].filter(Boolean).join(', '); if(w) d.append(el('p',w,'where')); d.append(el('p',x.text)); a.append(d); return a; }));
 const L=[...PAGE.links]; if(PAGE.email) L.unshift({label:PAGE.email,url:'mailto:'+PAGE.email});
 $('links').append(...L.map(l=>{ const a=el('a',l.label); a.href=l.url; return a; }));
 

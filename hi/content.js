@@ -43,5 +43,3 @@ const CAPTIONS={
   "cave.webp": "गुफा के भीतर चट्टानी आकृतियाँ"
 };
 PAGE.photos.forEach(g=>g.items.forEach(p=>{ if(CAPTIONS[p.file]) p.caption=p.alt=CAPTIONS[p.file]; }));
-/* A story may carry titleHi, textHi and placeHi beside its English text */
-PAGE.stories.forEach(s=>{ s.title=s.titleHi||s.title; s.text=s.textHi||s.text; s.place=s.placeHi||s.place; });

@@ -1,0 +1,10 @@
+{
+  "water": { "en": "Water", "hi": "पानी", "colour": "#1d5a73" },
+  "communities": { "en": "Tribal communities", "hi": "आदिवासी समुदाय", "colour": "#b5381a" },
+  "families": { "en": "Women and families", "hi": "महिलाएँ और परिवार", "colour": "#8a3b5c" },
+  "farmers": { "en": "Farmers", "hi": "किसान", "colour": "#7a5a14" },
+  "forests": { "en": "Forests and planting", "hi": "वन और पौधारोपण", "colour": "#2f5f38" },
+  "protection": { "en": "Protecting the forest", "hi": "वन सुरक्षा", "colour": "#3d4a2a" },
+  "wildlife": { "en": "Wildlife", "hi": "वन्यजीव", "colour": "#8a4a1c" },
+  "service": { "en": "Life in service", "hi": "सेवाकाल के अनुभव", "colour": "#3b4663" }
+}

@@ -1,5 +1,5 @@
 /* The four drawings in "Water for Amarwara" */
-document.querySelectorAll('.scene').forEach(s=>{
+document.querySelectorAll('.scene[data-w]').forEach(s=>{
   const t=JSON.parse(s.dataset.t), say=s.querySelector('.play p'), b=[...s.querySelectorAll('.play button')], kind=s.dataset.w;
   if(kind==='rain') b[0].onclick=()=>{ const on=s.classList.toggle('on'); b[0].textContent=t[on?1:0]; say.textContent=t[on?3:2]; b[0].setAttribute('aria-pressed',on); };
   if(kind==='pump'){ let n=0; const h=s.querySelector('.handle');

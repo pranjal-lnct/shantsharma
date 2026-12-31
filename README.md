@@ -14,3 +14,7 @@ A small site for GitHub Pages. No build step.
 - **Photos:** pictures are WebP files. Put the full picture in `images/`, a small copy with the same name in `images/thumbs/`, and add a line in `content.js`.
 
 The typeface is Anek Latin, used under the licence in `fonts/LICENSE.txt`.
+
+## Languages
+English is the default. The Hindi pages are in `hi/`, and share the design, photos and photo list with the English pages.
+When you change text in an English page, change the same line in the Hindi page too. Hindi photo captions are in `hi/content.js`.

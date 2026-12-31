@@ -1,9 +1,10 @@
 @view-transition{navigation:auto}
+@font-face{font-family:"Anek Devanagari";src:url(fonts/anek-devanagari.woff2) format("woff2");font-weight:400 750;font-stretch:75% 100%;font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
 @font-face{font-family:"Anek Latin";src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
 :root{--night:#0e1a13;--moss:#1b3023;--sheet:#edf2ea;--flame:#b5381a;--marigold:#f0b545;--mist:#b9c9bb}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--sheet);font:400 1.2rem/1.6 "Anek Latin",system-ui,sans-serif}
+body{margin:0;background:var(--night);color:var(--sheet);font:400 1.2rem/1.6 "Anek Latin","Anek Devanagari",system-ui,sans-serif}
 a{color:inherit;text-underline-offset:.2em}
 a:focus-visible,button:focus-visible{outline:3px solid var(--marigold);outline-offset:4px}
 h1,h2,h3,p,ol,figure{margin:0}
@@ -229,3 +230,32 @@ section[id]{scroll-margin-top:5rem}
 }
 @media(prefers-reduced-motion:reduce){.tile img,.card img{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media(max-height:30rem) and (min-width:44.01rem){.slide:first-child img{object-position:62% 8%!important}}
+
+/* ---------- Language menu ---------- */
+.tabs .wrap{justify-content:flex-start}.tabs .brand{margin-right:auto}
+.lang{position:relative;align-self:center;margin-left:-1.2rem}
+.lang summary{display:flex;align-items:center;gap:.35rem;min-height:2.75rem;padding:0 .9rem;font-weight:600;cursor:pointer;list-style:none;border:1px solid #edf2ea59;border-radius:2rem}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:hover{background:var(--moss)}
+.lang summary:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.lang[open] svg{rotate:180deg}
+.lang .short{display:none}
+.lang div{position:absolute;right:0;top:calc(100% + .6rem);min-width:10rem;background:var(--sheet);color:var(--night);border-radius:.9rem;padding:.4rem;box-shadow:0 .8rem 2rem #0008}
+.lang a{display:flex;align-items:center;min-height:2.75rem;padding:0 .9rem;border-radius:.6rem;text-decoration:none;font-weight:600}
+.lang a:hover{background:#d5dfd3}.lang a[aria-current]{background:var(--night);color:var(--sheet)}
+/* ---------- Hindi: taller lines so the vowel signs are never cut ---------- */
+:lang(hi) .giant,:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{letter-spacing:0;line-height:1.16}
+:lang(hi) body,body:lang(hi){line-height:1.7}
+:lang(hi) .slide h1,:lang(hi) .slide h2{font-size:min(10vw,9.4rem,18svh)}
+:lang(hi) .open h1{font-size:clamp(3rem,min(12vw,16svh),11rem)}
+:lang(hi) .headrow h2{font-size:clamp(2.7rem,6vw,5.8rem)}
+:lang(hi) .places{font-size:clamp(3rem,10vw,10rem);line-height:1.2}
+:lang(hi) .deeds h3{font-size:clamp(2.4rem,5.6vw,5.4rem)}
+:lang(hi) .tale h2{font-size:clamp(2.2rem,4.4vw,4.2rem)}
+:lang(hi) .people h2,:lang(hi) .behind h2{font-size:clamp(2.6rem,7vw,7rem)}
+:lang(hi) .tile b.giant{line-height:1.2}
+@media(max-width:44rem){
+  .tabs .wrap{display:flex;flex-wrap:nowrap;gap:0}.tabs nav{flex:1}.tabs nav a{padding:0 .3rem;font-size:1rem}
+  .lang{margin:0 .5rem 0 .2rem}.lang summary{padding:0 .6rem;font-size:1rem}.lang .full{display:none}.lang .short{display:inline}
+  :lang(hi) .slide h1,:lang(hi) .slide h2{font-size:min(15.5vw,6rem,12svh)}
+}

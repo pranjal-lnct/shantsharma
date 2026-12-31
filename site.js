@@ -24,6 +24,8 @@ if($('photos')){
     b.setAttribute('aria-pressed',n===0); return b; });
   $('filters').append(...btns);
   $('prev').onclick=()=>show(at-1); $('next').onclick=()=>show(at+1); $('close').onclick=()=>$('viewer').close();
+  let sx=null; $('big').addEventListener('touchstart',e=>{ sx=e.touches.length===1?e.touches[0].clientX:null; },{passive:true});
+  $('big').addEventListener('touchend',e=>{ if(sx===null||(window.visualViewport&&visualViewport.scale>1.05)) return; const d=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(d)>50) show(at+(d<0?1:-1)); });
   $('viewer').addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') show(at-1); if(e.key==='ArrowRight') show(at+1); });
 }
 

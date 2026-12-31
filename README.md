@@ -30,4 +30,11 @@ After changing `style.css`, `site.js` or a `content.js` file, change the `?v=` n
 3. Run `python3 tools/build.py`. It makes the story's pages in both languages and updates the library.
 
 The last theme in the list sets the cover colour. `themes` must come from `stories/themes.json`, where new themes can be added. `area` is the place used for filtering, `place` is the full wording.
+
+Every story follows the same shape. In the details, `problem`, `action` and `change` make the summary at the top. In the text:
+- `### Heading` starts a new part, and the first paragraph is shown larger
+- `> A short line` becomes a full-width standout line (write it as narration; do not present it as a quotation)
+- `!! Title | text` makes a background note
+- `[photo: name.webp | description | caption]` places a photo, and `[scene]` the drawing named in `scene`
+
 Optional: `photo: name.webp` (with a small copy in `images/thumbs/`), `photo_alt`, `photo_caption`. Any field can have a Hindi version ending in `_hi`.

@@ -46,7 +46,7 @@ Around 1996, when the monsoon broke, Shant Sharma pulled on his boots, picked up
 
 What came out of those muddy walks was simple. Earthen storage ponds would be built where the land already wanted to gather water.
 
-[photo: ai/walking-with-villagers.webp | AI-generated image of an officer walking a wet red track with two villagers, past a gully, a full pond and a hand pump | AI-generated image, not a photograph: how those walks in the rain might have looked]
+[photo: ai/walking-with-villagers.webp | AI-generated image of an officer walking a wet red track with two villagers, past a gully, a full pond and a hand pump | AI-generated image]
 
 There were no grand speeches and no wasted concrete. There were deep, well-placed basins that slowed the rushing rain and gave it time to sink into the ground.
 
@@ -84,7 +84,7 @@ The rains ended, as they always do. This time the water did not leave with them.
 
 कीचड़ में किए गए उस पैदल सफ़र से एक सीधी योजना निकली। मिट्टी के तालाब वहीं बनेंगे जहाँ ज़मीन खुद पानी समेटना चाहती है।
 
-[photo: ai/walking-with-villagers.webp | AI से बनाया गया चित्र: एक अधिकारी दो ग्रामीणों के साथ गीली लाल पगडंडी पर, पास में बहता नाला, भरा तालाब और हैंडपंप | AI से बनाया गया चित्र, वास्तविक फ़ोटो नहीं: बारिश में वह पैदल सफ़र कुछ ऐसा रहा होगा]
+[photo: ai/walking-with-villagers.webp | AI से बनाया गया चित्र: एक अधिकारी दो ग्रामीणों के साथ गीली लाल पगडंडी पर, पास में बहता नाला, भरा तालाब और हैंडपंप | AI से बनाया गया चित्र]
 
 न बड़े भाषण, न व्यर्थ का कंक्रीट। केवल गहरे और सही जगह बने तालाब, जो दौड़ते पानी को धीमा करें और उसे धरती में उतरने का समय दें।
 

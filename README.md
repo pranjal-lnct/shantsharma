@@ -44,6 +44,6 @@ Every story follows the same shape. In the details, `problem`, `action` and `cha
 
 `art: name.webp` shows a drawing from `images/art/` (small copy in `images/thumbs/art/`) as the opening and cover, marked as an illustration. A real `photo` replaces it on the cover.
 
-AI-generated pictures go in `images/ai/` and are placed with `[photo: ai/name.webp | ...]`. They are labelled on the picture automatically; say so in the caption too. Keep them out of the photo gallery, which holds real photographs only.
+AI-generated pictures go in `images/ai/` and are placed with `[photo: ai/name.webp | ...]`. The caption must say that the picture is AI-generated. Keep them out of the photo gallery, which holds real photographs only.
 
 Optional: `photo: name.webp` (with a small copy in `images/thumbs/`), `photo_alt`, `photo_caption`. Any field can have a Hindi version ending in `_hi`.
